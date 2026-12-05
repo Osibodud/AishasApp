@@ -8,6 +8,10 @@ export const router = createBrowserRouter([
     element: <Layout />,
     children: [
       { index: true, element: <Home /> },
+      {
+        path: 'module/:slug',
+        lazy: async () => ({ Component: (await import('./routes/module')).default }),
+      },
       { path: '*', element: <NotFound /> },
     ],
   },

@@ -1,0 +1,129 @@
+﻿main {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: var(--space-3);
+}
+
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: var(--space-3);
+  margin-block: var(--space-3);
+}
+
+.muted {
+  color: var(--text-muted);
+}
+.row {
+  display: flex;
+  gap: var(--space-2);
+}
+.row.wrap {
+  flex-wrap: wrap;
+}
+.module-list {
+  padding: 0;
+  list-style: none;
+}
+.module-list a,
+nav a {
+  display: inline-block;
+  padding: var(--space-2) 0;
+  min-height: var(--tap-min);
+}
+
+/* Deterrent only (§9): guide text is unselectable, inputs never are. */
+.guide-text {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+input,
+textarea {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0 0 var(--space-3);
+}
+legend {
+  font-weight: 600;
+  padding: 0;
+  margin-bottom: var(--space-2);
+}
+.option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap-min);
+}
+.option input {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+}
+.result {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+input[type='text'] {
+  font: inherit;
+  font-size: 1rem; /* 16px+ stops iOS zooming on focus */
+  min-height: var(--tap-min);
+  padding: 0 var(--space-2);
+  border: 1px solid var(--text-muted);
+  border-radius: var(--radius);
+  width: 100%;
+}
+.shade-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.slider {
+  position: relative;
+  height: 8rem;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.slider-panel {
+  position: absolute;
+  inset: 0;
+  padding: var(--space-3);
+  background: var(--bg);
+}
+.slider-wrong {
+  background: var(--surface);
+  outline: 2px solid var(--danger);
+  outline-offset: -2px;
+}
+input[type='range'] {
+  width: 100%;
+  min-height: var(--tap-min);
+}
+
+.face-map {
+  width: 100%;
+  max-width: 16rem;
+  display: block;
+  margin: 0 auto var(--space-3);
+}
+.face-outline {
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 2;
+}
+.zone {
+  fill: var(--accent);
+  fill-opacity: 0.15;
+  stroke: var(--accent);
+}
+.zone-active {
+  fill-opacity: 0.5;
+}

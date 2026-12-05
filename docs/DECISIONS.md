@@ -38,3 +38,15 @@ Contract requires ESLint. Removed oxlint. Added `eslint-config-prettier` (turns 
 ## D9 — PWA update strategy: `registerType: 'prompt'`
 
 New builds never swap silently; a small Refresh prompt shows (matches §17 stale-SW fix). SW precaches shell only.
+
+## D10: Quiz tie-breaks not specified by the contract (assumptions)
+
+Skin type tie → Combination (mixed signals). Face shape tie → tied shape answered first, others listed with a mirror-check note. Both are deterministic and unit-tested; change in `src/lib/quizzes.ts` if you disagree.
+
+## D11: Quiz questions are data, scoring is generic
+
+Quiz blocks carry questions and option values (enum-validated per quiz kind); `src/lib/quizzes.ts` only tallies. Real question text therefore lives in Supabase, not the bundle.
+
+## D12: Feature barrels
+
+Each feature exposes only `index.ts`; the guide renderer imports features through those, so features never reach into each other's internals (§6).

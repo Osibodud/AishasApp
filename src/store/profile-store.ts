@@ -1,0 +1,52 @@
+﻿import { create } from 'zustand'
+import { newId } from '../lib/ids'
+import type { FaceShape, SkinType, Undertone } from '../types/enums'
+import type { ShadeNote, TickStore } from '../types/profile'
+
+/** In-memory only until Phase 3: profile is server-truth, never persisted locally (§4). */
+interface ProfileState {
+  undertone: Undertone | null
+  skinType: SkinType | null
+  isSensitive: boolean
+  isAcneProne: boolean
+  faceShape: FaceShape | null
+  shadeNotes: ShadeNote[]
+  checklistState: Record<string, boolean>
+  prepRoutineState: Record<string, boolean>
+  setUndertone: (value: Undertone) => void
+  setSkin: (skinType: SkinType, isSensitive: boolean, isAcneProne: boolean) => void
+  setFaceShape: (value: FaceShape) => void
+  addShadeNote: () => void
+  updateShadeNote: (id: string, patch: Partial<Omit<ShadeNote, 'id'>>) => void
+  removeShadeNote: (id: string) => void
+  toggleTick: (store: TickStore, id: string) => void
+}
+
+export const useProfileStore = create<ProfileState>()((set) => ({
+  undertone: null,
+  skinType: null,
+  isSensitive: false,
+  isAcneProne: false,
+  faceShape: null,
+  shadeNotes: [],
+  checklistState: {},
+  prepRoutineState: {},
+  setUndertone: (undertone) => set({ undertone }),
+  setSkin: (skinType, isSensitive, isAcneProne) => set({ skinType, isSensitive, isAcneProne }),
+  setFaceShape: (faceShape) => set({ faceShape }),
+  addShadeNote: () =>
+    set((s) => ({
+      shadeNotes: [
+        ...s.shadeNotes,
+        { id: newId(), brand: '', product: '', myShade: '', notes: '' },
+      ],
+    })),
+  updateShadeNote: (id, patch) =>
+    set((s) => ({ shadeNotes: s.shadeNotes.map((n) => (n.id === id ? { ...n, ...patch } : n)) })),
+  removeShadeNote: (id) => set((s) => ({ shadeNotes: s.shadeNotes.filter((n) => n.id !== id) })),
+  toggleTick: (store, id) =>
+    set((s) => {
+      const key = store === 'prep' ? 'prepRoutineState' : 'checklistState'
+      return { [key]: { ...s[key], [id]: !s[key][id] } }
+    }),
+}))
