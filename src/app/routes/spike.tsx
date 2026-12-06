@@ -81,13 +81,13 @@ export default function Spike() {
             type="text"
             inputMode="numeric"
             autoComplete="one-time-code"
-            maxLength={6}
-            placeholder="6-digit code"
-            aria-label="6-digit code"
+            maxLength={10}
+            placeholder="Code from email"
+            aria-label="Code from email"
             value={code}
             onChange={(e) => setCode(e.target.value)}
           />
-          <button type="button" disabled={code.trim().length !== 6} onClick={() => void verify()}>
+          <button type="button" disabled={code.trim().length < 6} onClick={() => void verify()}>
             Verify
           </button>
         </>
