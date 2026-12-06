@@ -12,6 +12,10 @@ export const router = createBrowserRouter([
         path: 'module/:slug',
         lazy: async () => ({ Component: (await import('./routes/module')).default }),
       },
+      {
+        path: 'spike',
+        lazy: async () => ({ Component: (await import('./routes/spike')).default }),
+      },
       { path: '*', element: <NotFound /> },
     ],
   },

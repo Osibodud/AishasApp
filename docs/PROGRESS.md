@@ -28,8 +28,7 @@ Routes `/` and `/module/:slug`. Block renderer for all 8 block types over zod-va
 
 ## Next action
 
-1. Finish Phase 1: deploy to Cloudflare Pages, install on iPhone, tick MANUAL-QA Phase 1 + 2.
-2. Then Phase 3. It starts with the real-iPhone session-persistence spike (§8).
+**Phase 3 spike in progress.** Temporary `/spike` route (inline OTP + session display) is built; needs deploy + iPhone test. Full Phase 3 waits on the result.
 
 ## Known bugs
 
@@ -39,3 +38,4 @@ None known. Untested on a real device.
 
 react 19.3.1 · react-router 8.5.3 · zustand 5.1.0 · zod 4.6.7 · supabase-js 2.120.0 (unused yet) · vite 8.4.x · vite-plugin-pwa 2.0.0 · vitest 5.1.2 · typescript 6.0.3 · eslint 10.16.0 · typescript-eslint 8.74.0. See package.json.
 Env: Node v26.13.1, npm 11.20.0.
+
