@@ -1,6 +1,6 @@
 ﻿# PROGRESS
 
-**Current phase:** 3 (Supabase + auth) code done locally. Needs SQL run + hook enabled + device QA.
+**Current phase:** 4 in progress: Stripe webhook code done (not deployed). Single-device + watermark not started. Phase 3 device ticks still pending (installed-app force-quit, next-day reopen).
 **Contract:** `beatforus.md` (kickoff prompts call it BEAT-FOR-US.md)
 
 ## Phase checklist
@@ -9,7 +9,7 @@
 - [~] 1 Scaffold + PWA + deploy (live at aishasapp.beat-for-us.workers.dev via Workers Builds; installed-PWA check done only via Safari tab)
 - [x] 2 Content system on placeholder fixtures
 - [~] 3 Supabase + auth: code done; DB setup + device QA pending
-- [ ] 4 Stripe test pipeline + single-device + watermark
+- [~] 4 Stripe test pipeline + single-device + watermark (webhook code done; rest pending)
 - [ ] 5 Video facade + offline pill
 - [ ] 6 Polish / a11y / perf
 - [ ] 7 Ship (ask before every paid/live action)
@@ -32,6 +32,14 @@ Phase 3 built: splash, inline OTP login (8 digits), A2HS banner, non-buyer scree
 - Not built: profile sync to `user_profiles` (profile still in-memory; table + RLS exist), single-device (Phase 4), videos (Phase 5).
 - Fixtures are no longer imported by app code (tests + seed generator only); dist has 0 placeholder content.
 
+## Phase 4 webhook: to deploy (by you)
+
+1. SQL editor: run `supabase/migrations/0002_stripe_payment_intent.sql`.
+2. `npx supabase@latest login`, then `npx supabase@latest functions deploy stripe-webhook --no-verify-jwt --use-api --remote=yskxzxqrvdhsofjhyztf`.
+3. Stripe (TEST mode) → Developers → Webhooks → add endpoint `https://yskxzxqrvdhsofjhyztf.supabase.co/functions/v1/stripe-webhook` with events: checkout.session.completed, charge.refunded, charge.dispute.created.
+4. Copy that endpoint's signing secret (whsec_…) and run it yourself: `npx supabase@latest secrets set STRIPE_WEBHOOK_SECRET=whsec_… --remote=yskxzxqrvdhsofjhyztf`. Never paste it in chat.
+5. Unverified: `SUPABASE_SERVICE_ROLE_KEY` may not be auto-injected on new-style API-key projects; if the function logs 'missing … service key', set `APP_SECRET_KEY` to the project secret key the same way.
+
 ## Open question (parked 2026-12-07)
 
 Offline reading: owner wants the app usable offline, but the contract says shell-only (never persist guide content, §4/§7). Currently offline cold start shows the access-check error and no guide. Decision deferred; options were cache-with-safeguards, shell + graceful offline banner, or cache with no re-check limit.
@@ -48,5 +56,3 @@ None known.
 
 See package.json. react 19.3.1, react-router 8.5.3, zustand 5.1.0, zod 4.6.7, supabase-js 2.120.0, vite 8.4.x, typescript 6.0.3.
 Env: Node v26.13.1, npm 11.20.0.
-
-

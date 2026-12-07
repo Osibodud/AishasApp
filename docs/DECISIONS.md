@@ -63,3 +63,6 @@ Supabase is sending 8-digit codes and the setting wasn't changed, so the app fol
 
 `user_profiles` table + RLS ship in Phase 3, but reading/saving profile data is not wired yet (not in the Phase 3 acceptance criteria). Profile stays in-memory until it is.
 
+## D16: Webhook design (Phase 4)
+
+Signature verified by hand (HMAC-SHA256 over `t.rawBody`, 5-min tolerance, constant-time compare) instead of the `stripe` SDK: no dependency, runs in Node tests. Refund/dispute map to a buyer via `paid_users.stripe_payment_intent` (migration 0002) since charges don't reliably carry an email. Full refunds only revoke (`charge.refunded` fires for partial too; `refunded` is true only when full). Known limit: a buyer who re-purchases with the same email keeps one row holding the latest payment intent. Email normaliser moved to `supabase/functions/_shared/email.ts`, re-exported by `src/lib/email.ts`, so client, bouncer and webhook share one function.
