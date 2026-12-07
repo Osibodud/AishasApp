@@ -32,6 +32,10 @@ Phase 3 built: splash, inline OTP login (8 digits), A2HS banner, non-buyer scree
 - Not built: profile sync to `user_profiles` (profile still in-memory; table + RLS exist), single-device (Phase 4), videos (Phase 5).
 - Fixtures are no longer imported by app code (tests + seed generator only); dist has 0 placeholder content.
 
+## Open question (parked 2026-12-07)
+
+Offline reading: owner wants the app usable offline, but the contract says shell-only (never persist guide content, §4/§7). Currently offline cold start shows the access-check error and no guide. Decision deferred; options were cache-with-safeguards, shell + graceful offline banner, or cache with no re-check limit.
+
 ## Next action
 
 Run the DB setup above, push, then do the Phase 3 QA ticks in MANUAL-QA.md on the installed app. Then Phase 4.
@@ -44,4 +48,5 @@ None known.
 
 See package.json. react 19.3.1, react-router 8.5.3, zustand 5.1.0, zod 4.6.7, supabase-js 2.120.0, vite 8.4.x, typescript 6.0.3.
 Env: Node v26.13.1, npm 11.20.0.
+
 
