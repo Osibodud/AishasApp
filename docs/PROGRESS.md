@@ -28,7 +28,7 @@ Phase 3 built: splash, inline OTP login (8 digits), A2HS banner, non-buyer scree
 
 ## Works / stubbed
 
-- Untested on device: the whole auth gate. Unverified: hook error text reaching signInWithOtp, and whether the hook fires for OTP signups (backstop: `is_paid` check after sign-in).
+- Untested on device: the whole auth gate. Verified: bouncer rejects a non-buyer email with the branded message (hook fires for OTP signups). Still unverified: buyer flow on the installed app, force-quit, next-day.
 - Not built: profile sync to `user_profiles` (profile still in-memory; table + RLS exist), single-device (Phase 4), videos (Phase 5).
 - Fixtures are no longer imported by app code (tests + seed generator only); dist has 0 placeholder content.
 
@@ -44,3 +44,4 @@ None known.
 
 See package.json. react 19.3.1, react-router 8.5.3, zustand 5.1.0, zod 4.6.7, supabase-js 2.120.0, vite 8.4.x, typescript 6.0.3.
 Env: Node v26.13.1, npm 11.20.0.
+
