@@ -66,3 +66,7 @@ Supabase is sending 8-digit codes and the setting wasn't changed, so the app fol
 ## D16: Webhook design (Phase 4)
 
 Signature verified by hand (HMAC-SHA256 over `t.rawBody`, 5-min tolerance, constant-time compare) instead of the `stripe` SDK: no dependency, runs in Node tests. Refund/dispute map to a buyer via `paid_users.stripe_payment_intent` (migration 0002) since charges don't reliably carry an email. Full refunds only revoke (`charge.refunded` fires for partial too; `refunded` is true only when full). Known limit: a buyer who re-purchases with the same email keeps one row holding the latest payment intent. Email normaliser moved to `supabase/functions/_shared/email.ts`, re-exported by `src/lib/email.ts`, so client, bouncer and webhook share one function.
+
+## D17: Guide is non-refundable; refund/dispute handlers stay as a safety net
+
+The guide is sold as non-refundable. `charge.refunded` and `charge.dispute.created` handlers stay anyway: disputes (chargebacks) and goodwill/legal refunds can happen despite the policy, and access should follow the money. Treat revocation as an edge case, not a normal path (MANUAL-QA reworded). This softens contract §3/§20 "refunds auto-revoke" from a feature to defensive behaviour; code is unchanged. Phase 7: non-refundable terms must appear at checkout and in-app.

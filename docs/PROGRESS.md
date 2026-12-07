@@ -40,6 +40,10 @@ Phase 3 built: splash, inline OTP login (8 digits), A2HS banner, non-buyer scree
 4. Copy that endpoint's signing secret (whsec_…) and run it yourself: `npx supabase@latest secrets set STRIPE_WEBHOOK_SECRET=whsec_… --remote=yskxzxqrvdhsofjhyztf`. Never paste it in chat.
 5. Unverified: `SUPABASE_SERVICE_ROLE_KEY` may not be auto-injected on new-style API-key projects; if the function logs 'missing … service key', set `APP_SECRET_KEY` to the project secret key the same way.
 
+## Phase 7 reminder
+
+The guide is sold non-refundable. Non-refundable terms must be shown at Stripe checkout and in-app (terms page) before the first real buyer.
+
 ## Open question (parked 2026-12-07)
 
 Offline reading: owner wants the app usable offline, but the contract says shell-only (never persist guide content, §4/§7). Currently offline cold start shows the access-check error and no guide. Decision deferred; options were cache-with-safeguards, shell + graceful offline banner, or cache with no re-check limit.
