@@ -1,8 +1,10 @@
 ﻿import { Link } from 'react-router'
-import { getModules } from '../../features/guide'
+import { useModules } from '../../features/guide'
+import { useSessionStore } from '../../store/session-store'
 
 export default function Home() {
-  const modules = getModules()
+  const { modules, fallback } = useModules()
+  if (!modules) return fallback
   return (
     <main>
       <h1>Beat for Us</h1>
@@ -14,6 +16,9 @@ export default function Home() {
           </li>
         ))}
       </ul>
+      <button type="button" onClick={() => void useSessionStore.getState().signOut()}>
+        Sign out
+      </button>
     </main>
   )
 }

@@ -1,9 +1,13 @@
 ﻿import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { BlockRenderer, getModules } from '../../src/features/guide'
+import { PLACEHOLDER_MODULES } from '../../src/fixtures/placeholder-modules'
+import { BlockRenderer } from '../../src/features/guide'
+import { parseModules } from '../../src/lib/validation'
 import { useProfileStore } from '../../src/store/profile-store'
 
 afterEach(cleanup)
+
+const getModules = () => parseModules(PLACEHOLDER_MODULES)
 
 describe('every fixture module renders cleanly', () => {
   it.each(getModules().map((m) => [m.slug, m] as const))('%s', (_slug, module) => {

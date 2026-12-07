@@ -1,14 +1,14 @@
 ﻿# PROGRESS
 
-**Current phase:** 2 (content system) code done. Phase 1 deploy + iPhone install still pending.
+**Current phase:** 3 (Supabase + auth) code done locally. Needs SQL run + hook enabled + device QA.
 **Contract:** `beatforus.md` (kickoff prompts call it BEAT-FOR-US.md)
 
 ## Phase checklist
 
 - [x] 0 Contract + docs skeleton
-- [ ] 1 Scaffold + PWA + Cloudflare Pages deploy (code done; deploy + device install pending)
-- [x] 2 Content system on placeholder fixtures (code done; device QA pending)
-- [ ] 3 Supabase + auth (iPhone session spike first)
+- [~] 1 Scaffold + PWA + deploy (live at aishasapp.beat-for-us.workers.dev via Workers Builds; installed-PWA check done only via Safari tab)
+- [x] 2 Content system on placeholder fixtures
+- [~] 3 Supabase + auth: code done; DB setup + device QA pending
 - [ ] 4 Stripe test pipeline + single-device + watermark
 - [ ] 5 Video facade + offline pill
 - [ ] 6 Polish / a11y / perf
@@ -16,25 +16,31 @@
 
 ## Where we left off
 
-Phase 2 complete locally. tsc, lint, build green; 43 tests pass.
-Routes `/` and `/module/:slug`. Block renderer for all 8 block types over zod-validated fixtures.
+Spike passed in desktop browser + iPhone Safari tab (8-digit OTP via Resend). NOT yet verified in the installed home-screen app, and not next-day.
+Phase 3 built: splash, inline OTP login (8 digits), A2HS banner, non-buyer screen, paid check on every start/sign-in, guide fetched from Supabase after auth, sign-out clears guide + profile. `/spike` removed.
+
+## DB setup still to do (by you, Supabase dashboard)
+
+1. SQL editor: run `supabase/migrations/0001_init.sql`, then `supabase/seed/seed.sql`.
+2. Authentication → Hooks → Before User Created → Postgres function → `public.hook_before_user_created`.
+3. Add yourself as a buyer: `insert into public.paid_users (email, purchase_platform) values ('<your email>', 'manual');`
+4. Optional: Cloudflare env `VITE_CHECKOUT_URL` (Stripe link, Phase 4).
 
 ## Works / stubbed
 
-- Works: undertone / skin / face-shape quizzes (pure, tested), face map (shows saved shape), slider, prep + 10-tick checklists, shade notes, steps stepper.
-- In-memory only: profile state resets on refresh until Phase 3 (by design, §4).
-- Stubbed: video block is a text slot (Phase 5); face map shapes + per-shape overlays are placeholders; steps use Back/Next buttons, no swipe gesture.
-- Fixtures are placeholder text only (`src/fixtures/`); dist has 0 YouTube refs.
+- Untested on device: the whole auth gate. Unverified: hook error text reaching signInWithOtp, and whether the hook fires for OTP signups (backstop: `is_paid` check after sign-in).
+- Not built: profile sync to `user_profiles` (profile still in-memory; table + RLS exist), single-device (Phase 4), videos (Phase 5).
+- Fixtures are no longer imported by app code (tests + seed generator only); dist has 0 placeholder content.
 
 ## Next action
 
-**Phase 3 spike in progress.** Temporary `/spike` route (inline OTP + session display) is built; needs deploy + iPhone test. Full Phase 3 waits on the result.
+Run the DB setup above, push, then do the Phase 3 QA ticks in MANUAL-QA.md on the installed app. Then Phase 4.
 
 ## Known bugs
 
-None known. Untested on a real device.
+None known.
 
 ## Deps pinned (exact)
 
-react 19.3.1 · react-router 8.5.3 · zustand 5.1.0 · zod 4.6.7 · supabase-js 2.120.0 (unused yet) · vite 8.4.x · vite-plugin-pwa 2.0.0 · vitest 5.1.2 · typescript 6.0.3 · eslint 10.16.0 · typescript-eslint 8.74.0. See package.json.
+See package.json. react 19.3.1, react-router 8.5.3, zustand 5.1.0, zod 4.6.7, supabase-js 2.120.0, vite 8.4.x, typescript 6.0.3.
 Env: Node v26.13.1, npm 11.20.0.

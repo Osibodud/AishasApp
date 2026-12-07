@@ -1,10 +1,11 @@
 ﻿import { Link, useParams } from 'react-router'
-import { BlockRenderer, getModules } from '../../features/guide'
+import { BlockRenderer, useModules } from '../../features/guide'
 import NotFound from './not-found'
 
 export default function ModulePage() {
   const { slug } = useParams()
-  const modules = getModules()
+  const { modules, fallback } = useModules()
+  if (!modules) return fallback
   const index = modules.findIndex((m) => m.slug === slug)
   const current = modules[index]
   if (!current) return <NotFound />

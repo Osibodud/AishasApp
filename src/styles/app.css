@@ -127,3 +127,27 @@ input[type='range'] {
 .zone-active {
   fill-opacity: 0.5;
 }
+
+.center {
+  display: grid;
+  place-content: center;
+  text-align: center;
+  min-height: 100dvh;
+}
+.error {
+  color: var(--danger);
+}
+input[type='email'] {
+  font: inherit;
+  font-size: 1rem;
+  min-height: var(--tap-min);
+  padding: 0 var(--space-2);
+  border: 1px solid var(--text-muted);
+  border-radius: var(--radius);
+  width: 100%;
+  margin-bottom: var(--space-2);
+}
+input[inputmode='numeric'] {
+  letter-spacing: 0.15em;
+  margin-bottom: var(--space-2);
+}

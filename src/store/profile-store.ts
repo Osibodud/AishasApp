@@ -20,9 +20,11 @@ interface ProfileState {
   updateShadeNote: (id: string, patch: Partial<Omit<ShadeNote, 'id'>>) => void
   removeShadeNote: (id: string) => void
   toggleTick: (store: TickStore, id: string) => void
+  /** Called on sign-out: nothing protected survives logout (§7.5). */
+  reset: () => void
 }
 
-export const useProfileStore = create<ProfileState>()((set) => ({
+const INITIAL = {
   undertone: null,
   skinType: null,
   isSensitive: false,
@@ -31,6 +33,11 @@ export const useProfileStore = create<ProfileState>()((set) => ({
   shadeNotes: [],
   checklistState: {},
   prepRoutineState: {},
+} satisfies Partial<ProfileState>
+
+export const useProfileStore = create<ProfileState>()((set) => ({
+  ...INITIAL,
+  reset: () => set(INITIAL),
   setUndertone: (undertone) => set({ undertone }),
   setSkin: (skinType, isSensitive, isAcneProne) => set({ skinType, isSensitive, isAcneProne }),
   setFaceShape: (faceShape) => set({ faceShape }),

@@ -1,4 +1,4 @@
-# MANUAL-QA
+﻿# MANUAL-QA
 
 Run on a physical iPhone, installed PWA, on the HTTPS preview deploy. Desktop DevTools is not proof.
 
@@ -19,10 +19,14 @@ Run on a physical iPhone, installed PWA, on the HTTPS preview deploy. Desktop De
 - [ ] Non-buyer blocked with branded message
 - [ ] Session survives force-quit and next-day reopen
 - [ ] Sign-out clears content
+- [ ] Splash shows on cold start; login card never flashes when already signed in
+- [ ] Safari tab shows the Add to Home Screen banner; installed app does not
+- [ ] Non-buyer email: branded message (not a generic error)
+- [ ] Airplane mode on cold start: access-check error with Try again (not the non-buyer message)
 
 ## Phase 4
 
-- [ ] Test purchase → login → content
+- [ ] Test purchase â†’ login â†’ content
 - [ ] Second device kicks the first
 - [ ] Refund locks out on next check
 - [ ] Watermark visible
@@ -42,4 +46,4 @@ Run on a physical iPhone, installed PWA, on the HTTPS preview deploy. Desktop De
 
 ## Phase 7
 
-- [ ] Real purchase → real email code → installed PWA → content
+- [ ] Real purchase â†’ real email code â†’ installed PWA â†’ content

@@ -1,2 +1,2 @@
 ﻿export { BlockRenderer } from './block-renderer'
-export { getModules } from './content-source'
+export { useModules } from './use-modules'

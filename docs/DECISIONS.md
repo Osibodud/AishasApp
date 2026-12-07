@@ -54,3 +54,11 @@ Each feature exposes only `index.ts`; the guide renderer imports features throug
 ## D13: OTP code length is 8 digits
 
 Supabase is sending 8-digit codes and the setting wasn't changed, so the app follows it. The real login form will use a single `OTP_LENGTH = 8` constant and `maxLength`. Changing Supabase to 6 later means editing that one number. Contract §8 said 6; this overrides it for now.
+
+## D14: Auth gate states and non-buyer detection
+
+`error` (can't verify, e.g. offline) is a separate state from `blocked` (verified non-buyer) so a paying buyer is never told they didn't buy. The hook rejects with message `not_a_buyer`; the client matches that text. Unverified whether it survives to the client; the post-sign-in `is_paid` RPC is the backstop and shows the same message.
+
+## D15: Profile sync deferred
+
+`user_profiles` table + RLS ship in Phase 3, but reading/saving profile data is not wired yet (not in the Phase 3 acceptance criteria). Profile stays in-memory until it is.
