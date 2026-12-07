@@ -1,5 +1,6 @@
 ﻿import { Link } from 'react-router'
 import { useModules } from '../../features/guide'
+import { APP_NAME } from '../../lib/brand'
 import { useSessionStore } from '../../store/session-store'
 
 export default function Home() {
@@ -7,7 +8,7 @@ export default function Home() {
   if (!modules) return fallback
   return (
     <main>
-      <h1>Beat for Us</h1>
+      <h1>{APP_NAME}</h1>
       {modules.length === 0 && <p>Nothing here yet.</p>}
       <ul className="module-list">
         {modules.map((m) => (

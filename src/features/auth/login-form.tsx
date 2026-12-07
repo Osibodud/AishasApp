@@ -11,6 +11,8 @@ interface LoginFormProps {
 
 type Step = 'email' | 'code' | 'not-a-buyer'
 
+const checkoutUrl: unknown = import.meta.env.VITE_CHECKOUT_URL
+
 export function LoginForm({ onSendCode, onVerify }: LoginFormProps) {
   const [step, setStep] = useState<Step>('email')
   const [email, setEmail] = useState('')
@@ -59,7 +61,7 @@ export function LoginForm({ onSendCode, onVerify }: LoginFormProps) {
 
   if (step === 'code') {
     return (
-      <form className="card" onSubmit={(e) => void verify(e)}>
+      <form className="auth-form" onSubmit={(e) => void verify(e)}>
         <h2>Enter your code</h2>
         <p className="muted">
           We emailed a {OTP_LENGTH}-digit code to {normalised}.
@@ -92,27 +94,40 @@ export function LoginForm({ onSendCode, onVerify }: LoginFormProps) {
   }
 
   return (
-    <form className="card" onSubmit={(e) => void send(e)}>
-      <h2>Sign in</h2>
-      <p className="muted">Enter the email you bought with. We’ll send you a code.</p>
-      <input
-        type="email"
-        inputMode="email"
-        autoComplete="email"
-        autoCapitalize="none"
-        aria-label="Email"
-        aria-describedby={error ? 'login-error' : undefined}
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-      />
-      {error && (
-        <p id="login-error" role="alert" className="error">
-          {error}
+    <>
+      <form className="auth-form" onSubmit={(e) => void send(e)}>
+        <label htmlFor="login-email">Email address</label>
+        <input
+          id="login-email"
+          type="email"
+          inputMode="email"
+          autoComplete="email"
+          autoCapitalize="none"
+          placeholder="you@example.com"
+          aria-describedby={error ? 'login-hint login-error' : 'login-hint'}
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
+        {error && (
+          <p id="login-error" role="alert" className="error">
+            {error}
+          </p>
+        )}
+        <button type="submit" disabled={isBusy || !isPlausibleEmail(normalised)}>
+          {isBusy ? 'Sending…' : 'Send me my code'}
+        </button>
+        <p id="login-hint" className="auth-hint">
+          Use the email you bought with
+        </p>
+      </form>
+      {typeof checkoutUrl === 'string' && checkoutUrl !== '' && (
+        <p className="auth-footer">
+          Don’t have access yet?{' '}
+          <a href={checkoutUrl} rel="noopener noreferrer">
+            Get the guide
+          </a>
         </p>
       )}
-      <button type="submit" disabled={isBusy || !isPlausibleEmail(normalised)}>
-        {isBusy ? 'Sending…' : 'Send code'}
-      </button>
-    </form>
+    </>
   )
 }

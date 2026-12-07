@@ -1,8 +1,10 @@
-﻿export function Splash() {
+﻿import { AuthBrand } from './auth-brand'
+
+export function Splash() {
   return (
-    <main className="center" aria-busy="true">
-      <h1>Beat for Us</h1>
-      <p className="muted" role="status">
+    <main className="auth-screen" aria-busy="true">
+      <AuthBrand />
+      <p className="auth-footer" role="status">
         Loading…
       </p>
     </main>

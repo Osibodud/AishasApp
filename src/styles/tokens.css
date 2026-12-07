@@ -19,3 +19,26 @@
 :root {
   --watermark: rgb(31 26 36 / 0.22);
 }
+
+/* Brand palette (login design C, bold and modern): pink main, deep plum, blush white. */
+:root {
+  --brand-pink: #fccbca;
+  --brand-plum: #3a0d2e;
+  --brand-blush: #fff4fa;
+
+  /* Sign-in and other pre-login screens */
+  --auth-bg: var(--brand-pink);
+  --auth-text: var(--brand-plum);
+  --auth-muted: var(--brand-plum);
+  --auth-accent: var(--brand-plum);
+  --auth-on-accent: var(--brand-pink);
+  --auth-field-bg: var(--brand-blush);
+  --auth-field-border: var(--brand-plum);
+  --auth-card-bg: rgb(255 244 250 / 0.6);
+  --auth-error: #7a0019;
+
+  /* Heavy system sans for the wordmark: no web fonts in v1 (§13). */
+  --font-display: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --tap-large: 60px;
+  --radius-large: 0.75rem;
+}

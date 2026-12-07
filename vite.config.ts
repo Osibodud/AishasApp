@@ -15,8 +15,8 @@ export default defineConfig({
         navigateFallback: 'index.html',
       },
       manifest: {
-        name: 'Beat for Us',
-        short_name: 'Beat for Us',
+        name: 'Back to Base-ics',
+        short_name: 'Back to Base-ics',
         description: 'Makeup guide for deeper skin tones',
         lang: 'en',
         display: 'standalone',

@@ -1,4 +1,5 @@
-﻿import { shouldShowA2hs } from '../../lib/platform'
+﻿import { APP_NAME } from '../../lib/brand'
+import { shouldShowA2hs } from '../../lib/platform'
 import { useUiStore } from '../../store/ui-store'
 
 function isStandalone(): boolean {
@@ -19,7 +20,7 @@ export function A2hsBanner() {
     <div className="card" role="note">
       <p>
         <strong>Add to Home Screen before signing in.</strong> Tap Share, then “Add to Home Screen”,
-        and open Beat for Us from the new icon. You’ll sign in there.
+        and open {APP_NAME} from the new icon. You’ll sign in there.
       </p>
       <button type="button" onClick={dismiss}>
         Dismiss
