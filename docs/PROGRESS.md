@@ -1,6 +1,6 @@
 ﻿# PROGRESS
 
-**Current phase:** 4 in progress: Stripe webhook code done (not deployed). Single-device + watermark not started. Phase 3 device ticks still pending (installed-app force-quit, next-day reopen).
+**Current phase:** 4 code complete locally (webhook deployed + test purchase passed; single-device + watermark built, not pushed/tested on device). Phase 3 device ticks still pending (installed-app force-quit, next-day reopen).
 **Contract:** `beatforus.md` (kickoff prompts call it BEAT-FOR-US.md)
 
 ## Phase checklist
@@ -9,7 +9,7 @@
 - [~] 1 Scaffold + PWA + deploy (live at aishasapp.beat-for-us.workers.dev via Workers Builds; installed-PWA check done only via Safari tab)
 - [x] 2 Content system on placeholder fixtures
 - [~] 3 Supabase + auth: code done; DB setup + device QA pending
-- [~] 4 Stripe test pipeline + single-device + watermark (webhook code done; rest pending)
+- [~] 4 Stripe test pipeline + single-device + watermark (webhook verified end-to-end; single-device + watermark need two-device QA)
 - [ ] 5 Video facade + offline pill
 - [ ] 6 Polish / a11y / perf
 - [ ] 7 Ship (ask before every paid/live action)
@@ -41,6 +41,8 @@ Phase 3 built: splash, inline OTP login (8 digits), A2HS banner, non-buyer scree
 5. Unverified: `SUPABASE_SERVICE_ROLE_KEY` may not be auto-injected on new-style API-key projects; if the function logs 'missing … service key', set `APP_SECRET_KEY` to the project secret key the same way.
 
 ## Phase 7 reminder
+
+Stripe sends no buyer confirmation/receipt email in test mode (seen in Phase 4). Check the live-mode receipt settings and the post-purchase message so buyers know to sign in with the same email.
 
 The guide is sold non-refundable. Non-refundable terms must be shown at Stripe checkout and in-app (terms page) before the first real buyer.
 

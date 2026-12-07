@@ -29,7 +29,8 @@ Run on a physical iPhone, installed PWA, on the HTTPS preview deploy. Desktop De
 - [ ] Test purchase â†’ login â†’ content
 - [ ] Second device kicks the first
 - [ ] Edge case (not a normal path; guide is non-refundable): a Stripe test refund or dispute locks the buyer out on the next check
-- [ ] Watermark visible
+- [ ] Watermark visible (faint email at the bottom; taps pass through it)
+- [ ] Offline then reconnect: no kick-out for a still-active device
 
 ## Phase 5
 

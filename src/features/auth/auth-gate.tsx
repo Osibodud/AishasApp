@@ -6,9 +6,11 @@ import { sendCode, verifyCode } from './auth-api'
 import { LoginForm } from './login-form'
 import { NonBuyerMessage } from './non-buyer-message'
 import { Splash } from './splash'
+import { Watermark } from './watermark'
 
 export function AuthGate({ children }: { children: ReactNode }) {
   const status = useSessionStore((s) => s.status)
+  const email = useSessionStore((s) => s.email)
 
   useEffect(() => useSessionStore.getState().start(), [])
   useEffect(() => {
@@ -39,6 +41,22 @@ export function AuthGate({ children }: { children: ReactNode }) {
           </NonBuyerMessage>
         </main>
       )
+    case 'other-device':
+      return (
+        <main>
+          <h1>Beat for Us</h1>
+          <div className="card" role="alert">
+            <h2>Signed in on another device</h2>
+            <p>
+              Your account works on one device at a time. Signing in here will sign the other one
+              out.
+            </p>
+            <button type="button" onClick={() => useSessionStore.getState().dismissOtherDevice()}>
+              Sign in again here
+            </button>
+          </div>
+        </main>
+      )
     case 'error':
       return (
         <main>
@@ -52,6 +70,11 @@ export function AuthGate({ children }: { children: ReactNode }) {
         </main>
       )
     case 'ready':
-      return <>{children}</>
+      return (
+        <>
+          {children}
+          <Watermark email={email} />
+        </>
+      )
   }
 }

@@ -1,5 +1,6 @@
 ﻿import { isNotABuyerError } from '../../lib/otp'
 import { getSupabase } from '../../lib/supabase'
+import { markFreshLogin } from '../../store/session-store'
 
 export type SendResult = { ok: true } | { ok: false; reason: 'not-a-buyer' | 'error' }
 export type VerifyResult = { ok: true } | { ok: false }
@@ -16,10 +17,14 @@ export async function sendCode(email: string): Promise<SendResult> {
 }
 
 export async function verifyCode(email: string, token: string): Promise<VerifyResult> {
+  // A successful OTP is a fresh login: the resulting session claims this device.
+  markFreshLogin()
   try {
     const { error } = await getSupabase().auth.verifyOtp({ email, token, type: 'email' })
+    if (error) markFreshLogin(false)
     return error ? { ok: false } : { ok: true }
   } catch {
+    markFreshLogin(false)
     return { ok: false }
   }
 }

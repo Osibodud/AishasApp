@@ -151,3 +151,19 @@ input[inputmode='numeric'] {
   letter-spacing: 0.15em;
   margin-bottom: var(--space-2);
 }
+
+main {
+  padding-block-end: 3rem;
+}
+.watermark {
+  position: fixed;
+  inset-inline: 0;
+  bottom: env(safe-area-inset-bottom);
+  z-index: 1;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--watermark);
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+}

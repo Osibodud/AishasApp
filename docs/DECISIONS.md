@@ -70,3 +70,7 @@ Signature verified by hand (HMAC-SHA256 over `t.rawBody`, 5-min tolerance, const
 ## D17: Guide is non-refundable; refund/dispute handlers stay as a safety net
 
 The guide is sold as non-refundable. `charge.refunded` and `charge.dispute.created` handlers stay anyway: disputes (chargebacks) and goodwill/legal refunds can happen despite the policy, and access should follow the money. Treat revocation as an edge case, not a normal path (MANUAL-QA reworded). This softens contract §3/§20 "refunds auto-revoke" from a feature to defensive behaviour; code is unchanged. Phase 7: non-refundable terms must appear at checkout and in-app.
+
+## D18: Single-device mechanics
+
+Only an OTP login claims the device (`markFreshLogin` before `verifyOtp`); restored sessions just compare tokens. A session from before this feature (no token anywhere) claims on first load. Missing local token while another device is registered signs out. Offline or a failed token fetch is grace (deterrent, fails open). Re-checks run on app start, tab focus and reconnect, quietly (no splash), together with the paid check. A kicked device shows an explanation screen and keeps the user signed out until they choose to sign in again. The token is client-written; this is a deterrent for casual sharing, not DRM.
