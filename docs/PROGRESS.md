@@ -38,4 +38,3 @@ None known. Untested on a real device.
 
 react 19.3.1 · react-router 8.5.3 · zustand 5.1.0 · zod 4.6.7 · supabase-js 2.120.0 (unused yet) · vite 8.4.x · vite-plugin-pwa 2.0.0 · vitest 5.1.2 · typescript 6.0.3 · eslint 10.16.0 · typescript-eslint 8.74.0. See package.json.
 Env: Node v26.13.1, npm 11.20.0.
-

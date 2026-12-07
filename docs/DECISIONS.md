@@ -50,3 +50,7 @@ Quiz blocks carry questions and option values (enum-validated per quiz kind); `s
 ## D12: Feature barrels
 
 Each feature exposes only `index.ts`; the guide renderer imports features through those, so features never reach into each other's internals (§6).
+
+## D13: OTP code length is 8 digits
+
+Supabase is sending 8-digit codes and the setting wasn't changed, so the app follows it. The real login form will use a single `OTP_LENGTH = 8` constant and `maxLength`. Changing Supabase to 6 later means editing that one number. Contract §8 said 6; this overrides it for now.
