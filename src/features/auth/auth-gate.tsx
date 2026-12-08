@@ -2,6 +2,7 @@
 import { useGuideStore } from '../../store/guide-store'
 import { useSessionStore } from '../../store/session-store'
 import { A2hsBanner } from './a2hs-banner'
+import { AuthBackground } from './auth-background'
 import { AuthBrand } from './auth-brand'
 import { sendCode, verifyCode } from './auth-api'
 import { LoginForm } from './login-form'
@@ -26,14 +27,16 @@ export function AuthGate({ children }: { children: ReactNode }) {
     case 'signed-out':
       return (
         <main className="auth-screen">
-          <AuthBrand />
+          <AuthBackground />
           <A2hsBanner />
+          <AuthBrand />
           <LoginForm onSendCode={sendCode} onVerify={verifyCode} />
         </main>
       )
     case 'blocked':
       return (
         <main className="auth-screen">
+          <AuthBackground />
           <AuthBrand />
           <NonBuyerMessage>
             <button type="button" onClick={() => void useSessionStore.getState().signOut()}>
@@ -45,8 +48,9 @@ export function AuthGate({ children }: { children: ReactNode }) {
     case 'other-device':
       return (
         <main className="auth-screen">
+          <AuthBackground />
           <AuthBrand />
-          <div className="card" role="alert">
+          <div className="card auth-card" role="alert">
             <h2>Signed in on another device</h2>
             <p>
               Your account works on one device at a time. Signing in here will sign the other one
@@ -61,8 +65,9 @@ export function AuthGate({ children }: { children: ReactNode }) {
     case 'error':
       return (
         <main className="auth-screen">
+          <AuthBackground />
           <AuthBrand />
-          <div className="card" role="alert">
+          <div className="card auth-card" role="alert">
             <p>We couldn’t check your access. Connect to the internet and try again.</p>
             <button type="button" onClick={() => void useSessionStore.getState().retry()}>
               Try again

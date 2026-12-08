@@ -61,9 +61,9 @@ export function LoginForm({ onSendCode, onVerify }: LoginFormProps) {
 
   if (step === 'code') {
     return (
-      <form className="auth-form" onSubmit={(e) => void verify(e)}>
+      <form className="auth-form auth-card" onSubmit={(e) => void verify(e)}>
         <h2>Enter your code</h2>
-        <p className="muted">
+        <p className="auth-sub">
           We emailed a {OTP_LENGTH}-digit code to {normalised}.
         </p>
         <input
@@ -94,40 +94,47 @@ export function LoginForm({ onSendCode, onVerify }: LoginFormProps) {
   }
 
   return (
-    <>
-      <form className="auth-form" onSubmit={(e) => void send(e)}>
-        <label htmlFor="login-email">Email address</label>
-        <input
-          id="login-email"
-          type="email"
-          inputMode="email"
-          autoComplete="email"
-          autoCapitalize="none"
-          placeholder="you@example.com"
-          aria-describedby={error ? 'login-hint login-error' : 'login-hint'}
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
-        {error && (
-          <p id="login-error" role="alert" className="error">
-            {error}
-          </p>
-        )}
-        <button type="submit" disabled={isBusy || !isPlausibleEmail(normalised)}>
-          {isBusy ? 'Sending…' : 'Send me my code'}
-        </button>
-        <p id="login-hint" className="auth-hint">
-          Use the email you bought with
-        </p>
-      </form>
-      {typeof checkoutUrl === 'string' && checkoutUrl !== '' && (
-        <p className="auth-footer">
-          Don’t have access yet?{' '}
-          <a href={checkoutUrl} rel="noopener noreferrer">
-            Get the guide
-          </a>
+    <form className="auth-form auth-card" onSubmit={(e) => void send(e)}>
+      <h2>Welcome Back</h2>
+      <p className="auth-sub">Log in to your guide</p>
+      <label htmlFor="login-email">Buyer Email</label>
+      <input
+        id="login-email"
+        type="email"
+        inputMode="email"
+        autoComplete="email"
+        autoCapitalize="none"
+        placeholder="you@example.com"
+        aria-describedby={error ? 'login-hint login-error' : 'login-hint'}
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+      />
+      {error && (
+        <p id="login-error" role="alert" className="error">
+          {error}
         </p>
       )}
-    </>
+      <button type="submit" disabled={isBusy || !isPlausibleEmail(normalised)}>
+        {isBusy ? 'Sending…' : 'Send me my code'}
+      </button>
+      <p id="login-hint" className="auth-hint">
+        Use the email used at checkout for your {OTP_LENGTH}‑digit code.
+      </p>
+      <p className="auth-help">
+        Don’t have access yet?{' '}
+        {typeof checkoutUrl === 'string' && checkoutUrl !== '' ? (
+          <a
+            className="auth-link-strong"
+            href={checkoutUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Get the guide
+          </a>
+        ) : (
+          <strong className="auth-link-strong">Get the guide</strong>
+        )}
+      </p>
+    </form>
   )
 }

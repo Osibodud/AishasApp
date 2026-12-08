@@ -1,12 +1,13 @@
-﻿import { APP_NAME } from '../../lib/brand'
-
-/** Wordmark block for the sign-in screens (design C, bold and modern). */
+/** Wordmark block for the sign-in screens: editorial serif title over the CRT-warp background. */
 export function AuthBrand() {
   return (
     <header className="auth-brand">
-      <p className="auth-pill">By Aisha</p>
-      <h1>{APP_NAME}</h1>
-      <p className="auth-tagline">Your {APP_NAME} makeup guide</p>
+      <h1>
+        Back 2 <br />
+        Base-ics
+      </h1>
+      <p className="auth-tagline">The makeup placement &amp; shade match guide</p>
+      <p className="auth-byline">By Aisha</p>
     </header>
   )
 }

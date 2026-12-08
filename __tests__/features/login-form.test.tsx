@@ -15,7 +15,7 @@ function setup(send: SendResult = { ok: true }, verify: VerifyResult = { ok: tru
 const button = (name: string) => screen.getByRole('button', { name }) as HTMLButtonElement
 
 async function reachCodeStep() {
-  fireEvent.change(screen.getByLabelText('Email address'), { target: { value: '  Aisha@Example.COM ' } })
+  fireEvent.change(screen.getByLabelText('Buyer Email'), { target: { value: '  Aisha@Example.COM ' } })
   fireEvent.click(button('Send me my code'))
   return screen.findByLabelText('8-digit code')
 }
@@ -24,7 +24,7 @@ describe('LoginForm', () => {
   it('disables Send me my code until the email looks valid', () => {
     setup()
     expect(button('Send me my code').disabled).toBe(true)
-    fireEvent.change(screen.getByLabelText('Email address'), { target: { value: 'a@b.com' } })
+    fireEvent.change(screen.getByLabelText('Buyer Email'), { target: { value: 'a@b.com' } })
     expect(button('Send me my code').disabled).toBe(false)
   })
 
@@ -64,7 +64,7 @@ describe('LoginForm', () => {
 
   it('shows the non-buyer message when the bouncer rejects the email', async () => {
     setup({ ok: false, reason: 'not-a-buyer' })
-    fireEvent.change(screen.getByLabelText('Email address'), { target: { value: 'x@y.com' } })
+    fireEvent.change(screen.getByLabelText('Buyer Email'), { target: { value: 'x@y.com' } })
     fireEvent.click(button('Send me my code'))
     expect((await screen.findByRole('alert')).textContent).toContain('couldn’t find a purchase')
     expect(button('Try a different email')).toBeTruthy()
@@ -72,7 +72,7 @@ describe('LoginForm', () => {
 
   it('shows a generic error (not the non-buyer message) on other send failures', async () => {
     setup({ ok: false, reason: 'error' })
-    fireEvent.change(screen.getByLabelText('Email address'), { target: { value: 'x@y.com' } })
+    fireEvent.change(screen.getByLabelText('Buyer Email'), { target: { value: 'x@y.com' } })
     fireEvent.click(button('Send me my code'))
     expect((await screen.findByRole('alert')).textContent).toContain('couldn’t send a code')
   })
