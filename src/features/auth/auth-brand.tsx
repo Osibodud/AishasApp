@@ -1,9 +1,9 @@
-/** Wordmark block for the sign-in screens: editorial serif title over the CRT-warp background. */
+﻿/** Wordmark block for the sign-in screens: editorial serif title over the CRT-warp background. */
 export function AuthBrand() {
   return (
     <header className="auth-brand">
       <h1>
-        Back 2 <br />
+        Back To <br />
         Base-ics
       </h1>
       <p className="auth-tagline">The makeup placement &amp; shade match guide</p>

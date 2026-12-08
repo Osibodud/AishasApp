@@ -1222,9 +1222,95 @@ body:has(.auth-screen) {
 }
 .auth-help .auth-link-strong {
   color: var(--auth-text);
-  font-weight: 700;
+  font-weight: 400;
   text-decoration: underline;
   text-underline-offset: 0.15em;
+}
+
+/* Email field types from the middle, like the code field */
+.auth-screen input[type='email'] {
+  text-align: center;
+}
+
+/* 8-digit code field: digits ripple once when the last one is entered */
+.code-field {
+  position: relative;
+  margin: 0 0 0.5rem;
+}
+.auth-screen .code-field input[type='text'] {
+  width: 100%;
+  margin: 0;
+  /* centred; the extra left padding offsets the trailing letter-space */
+  padding: 0 1rem 0 calc(1rem + 0.28em);
+  font-family: var(--font-editorial);
+  font-size: 1.875rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-align: center;
+  transition: border-color 0.4s;
+}
+.code-ok input[type='text'] {
+  border-color: var(--auth-accent);
+}
+.code-wave {
+  position: absolute;
+  inset: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1rem 0 calc(1rem + 0.28em);
+  font-family: var(--font-editorial);
+  font-size: 1.875rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  color: var(--auth-text);
+  background: var(--auth-field-bg);
+  border-radius: var(--radius-large);
+  pointer-events: none;
+}
+.code-wave span {
+  display: inline-block;
+  animation: code-wave 0.45s ease-in-out both;
+}
+.code-bad {
+  animation: code-nudge 0.4s ease-in-out;
+}
+.code-bad input[type='text'] {
+  border-color: #d4707a;
+  animation: code-flash 0.7s ease-out;
+}
+@keyframes code-flash {
+  0%,
+  45% {
+    color: #d4707a;
+  }
+}
+@keyframes code-nudge {
+  20% {
+    transform: translateX(-7px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(2px);
+  }
+}
+@keyframes code-wave {
+  50% {
+    transform: translateY(-0.4rem);
+    color: #d4707a;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .code-wave span,
+  .code-bad,
+  .code-bad input[type='text'] {
+    animation: none;
+  }
 }
 
 /* The card takes the bottom auto margin, so brand + card stay centred. */
@@ -1440,4 +1526,29 @@ body:has(.auth-screen) {
 .dev-update .dev-update-close {
   display: grid;
   place-items: center;
+}
+
+/* ---- On-screen keyboard (see lib/keyboard-avoid.ts) ----
+   --kb-inset is the keyboard height. The tab-bar screens shrink above it, and
+   the sign-in screen gains the same room at the bottom so the field can scroll
+   into the middle of the visible area. */
+html[data-keyboard] .app-shell {
+  bottom: var(--kb-inset, 0px);
+}
+html[data-keyboard] .tab-bar {
+  display: none;
+}
+/* While the keyboard is up the sign-in screen is exactly the visible area, and
+   its content stays centred in it, following the keyboard frame by frame. */
+html[data-keyboard] .auth-screen {
+  position: fixed;
+  top: var(--vv-top, 0px);
+  inset-inline: 0;
+  width: min(100%, 28rem);
+  height: var(--vvh);
+  min-height: 0;
+  margin-inline: auto;
+  padding-bottom: 1rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }

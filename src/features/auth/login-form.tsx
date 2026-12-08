@@ -1,4 +1,4 @@
-﻿import { useState, type FormEvent } from 'react'
+﻿import { useEffect, useState, type FormEvent } from 'react'
 import { isPlausibleEmail, normaliseEmail } from '../../lib/email'
 import { isValidOtp, OTP_LENGTH, sanitiseOtp } from '../../lib/otp'
 import type { SendResult, VerifyResult } from './auth-api'
@@ -19,7 +19,30 @@ export function LoginForm({ onSendCode, onVerify }: LoginFormProps) {
   const [code, setCode] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [isBusy, setIsBusy] = useState(false)
+  const [wave, setWave] = useState(false)
+  const [shake, setShake] = useState(false)
   const normalised = normaliseEmail(email)
+
+  // A short ripple over the digits the moment the last one goes in.
+  useEffect(() => {
+    if (!wave) return
+    const timer = window.setTimeout(() => setWave(false), 1000)
+    return () => window.clearTimeout(timer)
+  }, [wave])
+
+  // A small sideways nudge when the code is wrong.
+  useEffect(() => {
+    if (!shake) return
+    const timer = window.setTimeout(() => setShake(false), 500)
+    return () => window.clearTimeout(timer)
+  }, [shake])
+
+  function onCodeChange(raw: string) {
+    const next = sanitiseOtp(raw)
+    setCode(next)
+    setShake(false)
+    setWave(isValidOtp(next))
+  }
 
   function reset() {
     setStep('email')
@@ -46,7 +69,10 @@ export function LoginForm({ onSendCode, onVerify }: LoginFormProps) {
     setError(null)
     const result = await onVerify(normalised, code)
     setIsBusy(false)
-    if (!result.ok) setError('That code didn’t work. Check it, or go back to get a new one.')
+    if (!result.ok) {
+      setError('That code didn’t work. Check it, or go back to get a new one.')
+      setShake(true)
+    }
   }
 
   if (step === 'not-a-buyer') {
@@ -66,16 +92,27 @@ export function LoginForm({ onSendCode, onVerify }: LoginFormProps) {
         <p className="auth-sub">
           We emailed a {OTP_LENGTH}-digit code to {normalised}.
         </p>
-        <input
-          type="text"
-          inputMode="numeric"
-          autoComplete="one-time-code"
-          maxLength={OTP_LENGTH}
-          aria-label={`${OTP_LENGTH}-digit code`}
-          aria-describedby={error ? 'login-error' : undefined}
-          value={code}
-          onChange={(e) => setCode(sanitiseOtp(e.target.value))}
-        />
+        <div className={`code-field${wave ? ' code-ok' : ''}${shake ? ' code-bad' : ''}`}>
+          <input
+            type="text"
+            inputMode="numeric"
+            autoComplete="one-time-code"
+            maxLength={OTP_LENGTH}
+            aria-label={`${OTP_LENGTH}-digit code`}
+            aria-describedby={error ? 'login-error' : undefined}
+            value={code}
+            onChange={(e) => onCodeChange(e.target.value)}
+          />
+          {wave && (
+            <span className="code-wave" aria-hidden="true">
+              {[...code].map((digit, i) => (
+                <span key={i} style={{ animationDelay: `${i * 55}ms` }}>
+                  {digit}
+                </span>
+              ))}
+            </span>
+          )}
+        </div>
         {error && (
           <p id="login-error" role="alert" className="error">
             {error}

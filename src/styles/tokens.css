@@ -1,4 +1,14 @@
 ﻿/* Single source of visual values. A later redesign edits only this file. */
+/* Bodoni Moda (SIL Open Font License), self-hosted from /public/fonts. Latin, regular weight.
+   Falls back to Bodoni 72 / Didot on iPhone while it loads. */
+@font-face {
+  font-family: 'Bodoni Moda';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/bodoni-moda-latin-400.woff2') format('woff2');
+}
+
 :root {
   /* Editorial Blush Vanity: blush #FCCBCA, warm ivory, deep espresso ink. */
   --brand-pink: #fccbca;
@@ -25,10 +35,10 @@
   --zone-purple: #9c68ad;
   --zone-blue: #84aad2;
 
-  /* Type: system stacks in v1 (no web fonts without owner approval). On iPhone the display
-     stack lands on Bodoni 72 / Didot; elsewhere on Georgia. */
+  /* Type: Bodoni Moda for display text (owner-approved, self-hosted); body text uses the
+     system font. While Bodoni Moda loads, iPhone shows Bodoni 72 / Didot. */
   --font-editorial:
-    'Playfair Display', 'Bodoni 72', Didot, 'Bodoni MT', Georgia, 'Times New Roman', serif;
+    'Bodoni Moda', 'Bodoni 72', Didot, 'Bodoni MT', Georgia, 'Times New Roman', serif;
   --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
   --space-1: 0.25rem;
