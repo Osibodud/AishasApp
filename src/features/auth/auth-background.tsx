@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { CrtWarp } from './crt-warp'
 
 /**
@@ -8,7 +9,24 @@ import { CrtWarp } from './crt-warp'
  * crt-warp.tsx caps it at 60 fps, pauses it while hidden and holds one still frame for
  * reduced motion.
  */
+// The intro (waves fading in) is for a first look. If the background was on screen a
+// moment ago, e.g. you went to your email app and the page reloaded on return, skip
+// it so nothing seems to restart.
+const SEEN_KEY = 'bb-bg-seen'
+const RECENT_MS = 3 * 60 * 1000
+
+function wasSeenRecently(): boolean {
+  try {
+    const at = Number(localStorage.getItem(SEEN_KEY))
+    localStorage.setItem(SEEN_KEY, String(Date.now()))
+    return Number.isFinite(at) && at > 0 && Date.now() - at < RECENT_MS
+  } catch {
+    return false
+  }
+}
+
 export function AuthBackground() {
+  const [skipIntro] = useState(wasSeenRecently)
   return (
     <CrtWarp
       className="auth-bg"
@@ -36,7 +54,7 @@ export function AuthBackground() {
       interference={0}
       vignette={0.45}
       brightness={0.9}
-      intro
+      intro={!skipIntro}
       mouseReact={false}
       mouseStrength={0.5}
       changeOnClick={false}

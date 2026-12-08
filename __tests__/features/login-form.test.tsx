@@ -3,7 +3,10 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { SendResult, VerifyResult } from '../../src/features/auth/auth-api'
 import { LoginForm } from '../../src/features/auth/login-form'
 
-afterEach(cleanup)
+afterEach(() => {
+  cleanup()
+  localStorage.clear()
+})
 
 function setup(send: SendResult = { ok: true }, verify: VerifyResult = { ok: true }) {
   const onSendCode = vi.fn().mockResolvedValue(send)
@@ -15,7 +18,9 @@ function setup(send: SendResult = { ok: true }, verify: VerifyResult = { ok: tru
 const button = (name: string) => screen.getByRole('button', { name }) as HTMLButtonElement
 
 async function reachCodeStep() {
-  fireEvent.change(screen.getByLabelText('Buyer Email'), { target: { value: '  Aisha@Example.COM ' } })
+  fireEvent.change(screen.getByLabelText('Buyer Email'), {
+    target: { value: '  Aisha@Example.COM ' },
+  })
   fireEvent.click(button('Send me my code'))
   return screen.findByLabelText('8-digit code')
 }
@@ -75,5 +80,24 @@ describe('LoginForm', () => {
     fireEvent.change(screen.getByLabelText('Buyer Email'), { target: { value: 'x@y.com' } })
     fireEvent.click(button('Send me my code'))
     expect((await screen.findByRole('alert')).textContent).toContain('couldn’t send a code')
+  })
+
+  it('returns to the code step after a reload shortly after a code was sent', async () => {
+    setup()
+    await reachCodeStep()
+    cleanup()
+    setup()
+    const input = (await screen.findByLabelText('8-digit code')) as HTMLInputElement
+    expect(input).toBeTruthy()
+    expect(screen.getByText(/aisha@example.com/)).toBeTruthy()
+  })
+
+  it('forgets the pending code once the person goes back to a different email', async () => {
+    setup()
+    await reachCodeStep()
+    fireEvent.click(button('Use a different email'))
+    cleanup()
+    setup()
+    expect(screen.getByLabelText('Buyer Email')).toBeTruthy()
   })
 })

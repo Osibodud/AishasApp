@@ -1172,7 +1172,12 @@ body:has(.auth-screen) {
 .auth-screen input::placeholder {
   color: var(--auth-placeholder);
 }
-.auth-screen input:focus-visible,
+.auth-screen input:focus-visible {
+  /* Soft rose instead of black, matching the field's success and error colours. */
+  outline: 2px solid #e8909c;
+  outline-offset: 2px;
+  caret-color: #d4707a;
+}
 .auth-screen button:focus-visible,
 .auth-screen a:focus-visible {
   outline: 3px solid var(--auth-focus);
@@ -1201,6 +1206,28 @@ body:has(.auth-screen) {
 .auth-screen button[type='submit']:disabled {
   box-shadow: none;
 }
+/* Press feel for every sign-in button ("Send me my code", "Sign in", "Use a different
+   email"): it squishes in under the finger and springs back with a small overshoot
+   when you let go. The pink buttons keep their pink glow, the white ones stay white. */
+.auth-screen button {
+  transition:
+    transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1),
+    box-shadow 0.4s ease-out;
+}
+.auth-screen button:not(:disabled):active {
+  transform: scale(0.95);
+  transition-duration: 0.12s;
+}
+.auth-screen button[type='submit']:not(:disabled):active {
+  box-shadow: 0 3px 8px rgb(200 110 110 / 0.3);
+}
+@media (prefers-reduced-motion: reduce) {
+  .auth-screen button,
+  .auth-screen button:not(:disabled):active {
+    transition: none;
+    transform: none;
+  }
+}
 .auth-screen .row {
   display: flex;
   flex-direction: column;
@@ -1220,6 +1247,16 @@ body:has(.auth-screen) {
   font-size: 0.9375rem;
   text-align: center;
 }
+.auth-loading {
+  /* Only appears if loading takes a moment, so a quick check never flashes it. */
+  opacity: 0;
+  animation: auth-loading-in 0.4s ease-out 0.7s forwards;
+}
+@keyframes auth-loading-in {
+  to {
+    opacity: 1;
+  }
+}
 .auth-help .auth-link-strong {
   color: var(--auth-text);
   font-weight: 400;
@@ -1228,7 +1265,8 @@ body:has(.auth-screen) {
 }
 
 /* Email field types from the middle, like the code field */
-.auth-screen input[type='email'] {
+.auth-screen input[type='email'],
+.auth-screen #login-email {
   text-align: center;
 }
 
@@ -1538,17 +1576,90 @@ html[data-keyboard] .app-shell {
 html[data-keyboard] .tab-bar {
   display: none;
 }
-/* While the keyboard is up the sign-in screen is exactly the visible area, and
-   its content stays centred in it, following the keyboard frame by frame. */
-html[data-keyboard] .auth-screen {
-  position: fixed;
-  top: var(--vv-top, 0px);
-  inset-inline: 0;
-  width: min(100%, 28rem);
-  height: var(--vvh);
-  min-height: 0;
-  margin-inline: auto;
-  padding-bottom: 1rem;
-  overflow-y: auto;
-  overscroll-behavior: contain;
+/* Sign-in screen: the brand and card glide up above the keyboard and back down
+   (--kb-shift is set in lib/keyboard-avoid.ts). */
+.auth-screen > :not(.crt-warp-container) {
+  transform: translateY(calc(-1 * var(--kb-shift, 0px)));
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .auth-screen > :not(.crt-warp-container) {
+    transition: none;
+  }
+}
+
+/* ---- Soft blur fade between screens ----
+   Whatever screen mounts (email step, code step, other-device notice, a tab page)
+   fades in out of a soft blur instead of just appearing. The card itself only fades,
+   and its contents carry the blur, so the frosted glass behind it stays crisp. */
+.auth-screen .auth-card {
+  animation: page-fade 0.5s ease-out both;
+}
+.auth-screen .auth-card > *,
+.app-content > main > * {
+  animation: page-blur-in 0.5s ease-out both;
+}
+.app-content > main {
+  animation: page-fade 0.5s ease-out both;
+}
+/* The app itself fades in over the pink sign-in background. */
+.app-shell {
+  animation: page-fade 0.6s ease-out both;
+}
+@keyframes page-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes page-blur-in {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+  }
+}
+
+/* Email box: the digit-wave effect, played when you finish typing a valid address */
+.email-field {
+  position: relative;
+  margin: 0 0 0.5rem;
+}
+.auth-screen .email-field input {
+  width: 100%;
+  margin: 0;
+  transition: border-color 0.4s;
+}
+.email-ok input {
+  border-color: var(--auth-accent);
+}
+/* Keep the pink ring for the whole ripple, even if the box has lost focus (tapping out
+   of it, or the screen changing, would otherwise switch it off mid-animation). */
+.auth-screen .email-ok input,
+.auth-screen .code-ok input {
+  outline: 2px solid #e8909c;
+  outline-offset: 2px;
+}
+.email-wave {
+  position: absolute;
+  inset: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1rem;
+  overflow: hidden;
+  white-space: pre;
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  color: var(--auth-text);
+  background: var(--auth-field-bg);
+  border-radius: var(--radius-large);
+  pointer-events: none;
+}
+.email-wave span {
+  display: inline-block;
+  animation: code-wave 0.45s ease-in-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .email-wave span {
+    animation: none;
+  }
 }

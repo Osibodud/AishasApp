@@ -35,6 +35,24 @@ export function installKeyboardAvoid(): () => void {
     root.style.setProperty('--vv-top', `${Math.round(viewport.offsetTop)}px`)
     root.style.setProperty('--kb-inset', open ? `${inset}px` : '0px')
     root.toggleAttribute('data-keyboard', open)
+    root.style.setProperty('--kb-shift', `${open ? authShift(viewport) : 0}px`)
+  }
+
+  // Sign-in screen: instead of resizing the page (which made the card jump), slide
+  // the brand and card up with a CSS transform, just far enough to put the field in
+  // the middle of the space above the keyboard. The transition in app.css makes it
+  // glide; transforms don't move the page, so iOS has nothing to fight.
+  function authShift(vv: VisualViewport): number {
+    const field = activeField()
+    const block = field?.closest('.auth-screen > *')
+    if (!field || !(block instanceof HTMLElement)) return 0
+    const moved = new DOMMatrixReadOnly(getComputedStyle(block).transform).m42
+    const rect = field.getBoundingClientRect()
+    const bottom = rect.bottom - moved
+    const visibleBottom = vv.offsetTop + vv.height - MARGIN_PX
+    if (bottom <= visibleBottom) return 0
+    const centre = rect.top - moved + rect.height / 2
+    return Math.max(0, Math.round(centre - (vv.offsetTop + vv.height / 2)))
   }
 
   // Follow every viewport change, at most once per frame.
@@ -51,6 +69,7 @@ export function installKeyboardAvoid(): () => void {
   function reveal() {
     const el = activeField()
     if (!el || !viewport) return
+    if (el.closest('.auth-screen')) return // handled by the slide above
     const rect = el.getBoundingClientRect()
     const top = viewport.offsetTop + MARGIN_PX
     const bottom = viewport.offsetTop + viewport.height - MARGIN_PX
