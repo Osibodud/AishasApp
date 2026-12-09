@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module editor</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600;6..96,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:100 1000;font-display:swap;src:url('/fonts/dm-sans-latin-wght-normal.woff2') format('woff2-variations')}
+@font-face{font-family:'DM Sans';font-style:italic;font-weight:100 1000;font-display:swap;src:url('/fonts/dm-sans-latin-wght-italic.woff2') format('woff2-variations')}
+:root{--bg:#f7e9e5;--card:#fffaf7;--ink:#2b1d20;--soft:#7a5d62;--line:#ead6d1;--rose:#d4707a;--rose2:#b9545f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 24px;background:rgb(255 250 247/.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header h1{font:700 22px "Bodoni Moda",Georgia,serif;margin:0 auto 0 0}
+.fmt{display:flex;gap:6px;align-items:center;padding-right:10px;margin-right:4px;border-right:1px solid var(--line)}
+.fmt span{font-size:12px;color:var(--soft)}
+.fmt button{width:40px;padding:0;font-size:16px}
+.fmt button:disabled{opacity:.35;cursor:default}
+.status{font-size:14px;color:var(--soft)}.status.err{color:#b3261e;font-weight:600}.status.ok{color:#2e7d4f;font-weight:600}
+button,select{font:600 14px Inter,sans-serif;min-height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--rose);background:transparent;color:var(--rose);cursor:pointer}
+button.primary{background:var(--rose);color:#fff}button.primary:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.wrap{display:grid;grid-template-columns:230px minmax(0,1fr);gap:24px;max-width:1100px;margin:0 auto;padding:24px}
+nav{display:grid;gap:8px;align-content:start;position:sticky;top:84px}
+nav .mod{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:10px 12px;min-height:52px;font-weight:500}
+nav .mod b{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:#f3d3d0;color:var(--rose2);font-size:13px}
+nav .mod.on{border-color:var(--rose);box-shadow:0 0 0 2px rgb(212 112 122/.25)}
+nav .mod span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+main{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px clamp(16px,4vw,40px) 40px}
+.kick{font:600 13px Inter;color:var(--rose);margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.kick a{color:var(--rose)}
+label.lab{display:block;font-size:12px;color:var(--soft);margin:14px 0 4px}
+input,textarea{width:100%;font:inherit;color:inherit;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+textarea{resize:vertical;min-height:90px;line-height:1.55}
+.t-title{font:700 32px/1.15 "Bodoni Moda",Georgia,serif}
+.t-sub{font-size:17px;color:var(--soft)}
+.block{position:relative;margin:14px 0;padding:12px 12px 12px 14px;border:1px dashed transparent;border-radius:14px}
+.block:hover,.block:focus-within{border-color:var(--line);background:#fffdfb}
+.tag{font:600 11px Inter;color:var(--soft);margin-bottom:6px}
+.tools{position:absolute;top:8px;right:8px;display:flex;gap:4px;opacity:.35}
+.block:hover .tools,.block:focus-within .tools{opacity:1}
+.tools button,.item button{min-height:30px;width:32px;padding:0;border-radius:10px;font-size:14px}
+.b-h2 input{font:700 22px "Bodoni Moda",Georgia,serif}
+.b-tip{border-left:3px solid var(--rose)!important;background:#fff4f1}
+.box{display:grid;place-items:center;height:110px;border-radius:14px;margin-bottom:8px;color:#fff;font-weight:600;background:linear-gradient(135deg,#f2c4c0,#e99ba3)}
+.box.video{background:linear-gradient(135deg,#4a3236,#7d5359)}
+.item{display:flex;gap:8px;align-items:center;margin:6px 0}
+.item .mk{flex:none;width:26px;text-align:right;color:var(--rose);font-weight:700}
+.item input{padding:8px 10px}
+.item button{flex:none;opacity:.4}.item:focus-within button,.item:hover button{opacity:1}
+.addi{min-height:32px;font-size:13px;margin:4px 0 0 34px}
+.ut-preview{max-width:390px;margin-top:10px;padding:6px 14px;border-radius:16px;background:linear-gradient(160deg,#fbeae7,#f5d8d6);font-family:"DM Sans",system-ui,sans-serif}
+.ut-ed{display:grid;gap:10px;margin-top:4px}
+.ut-item{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff}
+.ut-item .row2{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:8px}
+.ut-item select{min-height:42px;border-radius:12px;width:100%}
+.ut-cols{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.ut-cols input[type=color]{width:42px;height:42px;padding:2px;border-radius:12px;cursor:pointer}
+.ut-suit{position:relative}.ut-suit button{position:absolute;top:-6px;right:-6px;min-height:20px;width:20px;height:20px;padding:0;font-size:11px;border-radius:50%;background:#fff}
+.ut-item textarea{min-height:70px}
+.ut-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.preview{font-family:"DM Sans",system-ui,sans-serif;margin-top:8px;padding:8px 12px;border-radius:10px;background:#fbf1ee;color:#4a3a3c;font-size:16px;line-height:1.65;text-wrap:pretty;overflow-wrap:break-word;max-width:24rem}
+.preview::before{content:"Preview";display:block;font:600 10px Inter;color:var(--soft);margin-bottom:2px}
+.preview strong{color:#2b2321}
+.preview p{margin:0 0 1.1rem}.preview strong{font-weight:650}.preview p:last-child{margin:0}
+.preview ul,.preview ol{margin:0 0 1.1rem;padding-left:1.5rem}.preview li{margin:0 0 .55rem;padding-left:.25rem}.preview>:last-child{margin-bottom:0}.preview li::marker{color:var(--rose);font-weight:700}
+.preview ul.dash{list-style:none}.preview ul.dash li{position:relative}.preview ul.dash li::before{content:"–";position:absolute;left:-1.1rem;color:var(--rose);font-weight:700}
+.add{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.add span{font-size:13px;color:var(--soft)}
+.ins{display:flex;justify-content:center;height:6px;margin:-4px 0}
+.ins select{min-height:24px;height:26px;font-size:12px;padding:0 8px;background:#fffaf7;opacity:.5;transform:translateY(-10px)}
+.ins:hover select,.ins select:focus-visible{opacity:1}
+.danger{border-color:#c9a2a6;color:#9b4049}
+.help{font-size:13px;color:var(--soft);margin:16px 0 0}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}nav{position:static;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Module editor</h1>
+  <div class="fmt" role="toolbar" aria-label="Text style">
+    <span>Selected text:</span>
+    <button type="button" id="bold" title="Bold (Ctrl+B)" aria-label="Bold" disabled><b>B</b></button>
+    <button type="button" id="italic" title="Italic (Ctrl+I)" aria-label="Italic" disabled><i style="font-family:Georgia,serif">I</i></button>
+  </div>
+  <span class="status" id="status" role="status">Loading…</span>
+  <button class="primary" id="save" disabled>Save</button>
+</header>
+<div class="wrap">
+  <nav id="nav" aria-label="Modules"></nav>
+  <main id="main"></main>
+</div>
+<script type="module">
+// Served by the Vite dev server: the same text rules the app uses.
+import { parseInline, parseLines } from '/src/lib/inline-format.ts'
+import { onEnter, onBackspace } from '/src/lib/list-typing.ts'
+import { renderUndertones } from '/scripts/module-editor/react-preview.tsx'
+{
+let modules = []
+let cur = 0
+let dirty = false
+let contentVersion = ''
+let richField = null
+const $ = (id) => document.getElementById(id)
+const status = (text, cls = '') => { const s = $('status'); s.textContent = text; s.className = 'status ' + cls }
+const setDirty = (d) => { dirty = d; $('save').disabled = !d; if (d) status('Unsaved changes') }
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); for (const k of kids) if (k) n.append(k); return n }
+const NAMES = { p: 'Paragraph', h2: 'Heading', tip: 'Tip', ul: 'Bullet list', dash: 'Dash list', ol: 'Numbered list', infographic: 'Infographic', video: 'Video' }
+const LISTS = ['ul', 'dash', 'ol']
+NAMES.undertones = 'Undertone cards'
+// Interactive blocks have no words to edit: they show as a labelled placeholder and are kept as they are on save.
+const INTERACTIVE = { 'undertone-quiz': 'Undertone quiz', 'skin-quiz': 'Skin type quiz', 'base-quiz': 'Base & cheek quiz', 'prep-zones': 'Face zones: moisture / oil / both (swipeable)', 'placement-zones': 'Placement zones (swipeable)', compare: 'Compare slider', checklist: 'Tick-off checklist (edit the items in new-modules.ts)' }
+const UT_DEFAULT = [
+  { name: 'Warm', description: 'Golden, honey, copper or red-gold tones.', jewellery: 'Gold', colours: ['#673821', '#a76d47', '#d39161', '#c56941', '#844f46'], spot: ['Veins look green or olive'], suitsNote: '', risks: [] },
+  { name: 'Cool', description: 'Red-violet, plum or blue tones.', jewellery: 'Silver', colours: ['#ac656f', '#a65969', '#733841', '#90788e', '#917077'], spot: ['Veins look blue or purple'], suitsNote: '', risks: [] },
+  { name: 'Neutral', description: 'A balance; neither clearly golden nor rosy.', jewellery: 'Both', colours: ['#593829', '#895741', '#9b7466', '#9d6f67', '#844829'], spot: ['Veins look blue-green'], suitsNote: '', risks: [] },
+  { name: 'Olive', description: 'A slight green or grey cast, often between neutral and warm.', jewellery: 'Both', colours: ['#5e3a29', '#805c3e', '#806245', '#907559', '#7b6c57'], spot: ['Skin has a green or grey cast in daylight'], suitsNote: '', risks: [] },
+]
+const fresh = (type) => type === 'undertones' ? { type, items: structuredClone(UT_DEFAULT) } : LISTS.includes(type) ? { type, items: [''] } : (type === 'infographic' || type === 'video') ? { type, caption: '' } : { type, text: '' }
+
+function inline(target, src) {
+  for (const r of parseInline(src)) {
+    let n = document.createTextNode(r.text)
+    if (r.italic) n = el('em', {}, n)
+    if (r.bold) n = el('strong', {}, n)
+    target.append(n)
+  }
+  return target
+}
+function listEl(kind, items, start) {
+  const list = el(kind === 'ol' ? 'ol' : 'ul', { className: kind === 'dash' ? 'dash' : '' })
+  if (kind === 'ol' && start) list.start = start
+  for (const it of items) list.append(inline(el('li'), it))
+  return list
+}
+function fillPreview(box, block) {
+  box.replaceChildren()
+  if (LISTS.includes(block.type)) return box.append(listEl(block.type, block.items))
+  if (block.type === 'infographic' || block.type === 'video') return inline(box, block.caption)
+  for (const g of parseLines(block.text)) {
+    if (g.kind === 'p') {
+      const para = el('p')
+      g.lines.forEach((line, i) => { if (i) para.append(el('br')); inline(para, line) })
+      box.append(para)
+    } else box.append(listEl(g.kind, g.items, g.start))
+  }
+}
+const LISTY = /^\s*(\d+\.|[-–•*])\s/m
+
+/** Wrap the selection in **…** or *…*, or take the markers off if it already has them. */
+function wrap(f, mark) {
+  let a = f.selectionStart, b = f.selectionEnd
+  const v = f.value
+  while (b > a && /\s/.test(v[b - 1])) b--
+  while (a < b && /\s/.test(v[a])) a++
+  const L = mark.length
+  const before = v.slice(a - L, a), after = v.slice(b, b + L)
+  const wrappedSingle = mark === '*' && v.slice(a - 2, a) === '**' && v.slice(b, b + 2) === '**' && v.slice(a - 3, a) !== '***'
+  if (before === mark && after === mark && !wrappedSingle) {
+    f.value = v.slice(0, a - L) + v.slice(a, b) + v.slice(b + L)
+    f.setSelectionRange(a - L, b - L)
+  } else {
+    f.value = v.slice(0, a) + mark + v.slice(a, b) + mark + v.slice(b)
+    f.setSelectionRange(a + L, b + L)
+  }
+  f.focus()
+  f.dispatchEvent(new Event('input'))
+}
+const fmtButtons = (on) => { $('bold').disabled = !on; $('italic').disabled = !on }
+for (const [id, mark] of [['bold', '**'], ['italic', '*']]) {
+  const b = $(id)
+  b.addEventListener('mousedown', (e) => e.preventDefault())
+  b.addEventListener('click', () => { if (richField && document.contains(richField)) wrap(richField, mark) })
+}
+document.addEventListener('focusin', (e) => {
+  const t = e.target
+  if (t.matches?.('[data-rich]')) { richField = t; fmtButtons(true) }
+  else if (t.matches?.('input,textarea')) { richField = null; fmtButtons(false) }
+})
+
+function grow(t) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px' }
+
+function renderNav() {
+  const nav = $('nav'); nav.replaceChildren()
+  modules.forEach((m, i) => {
+    const b = el('button', { className: 'mod' + (i === cur ? ' on' : ''), type: 'button' }, el('b', { textContent: String(i + 1) }), el('span', { textContent: m.title || 'Untitled' }))
+    b.onclick = () => { cur = i; render() }
+    nav.append(b)
+  })
+  const add = el('button', { type: 'button', textContent: '+ Add module' })
+  add.onclick = () => { modules.push({ title: 'Module ' + (modules.length + 1), subtitle: 'Subtitle goes here', blocks: [fresh('p')] }); cur = modules.length - 1; setDirty(true); render() }
+  nav.append(add)
+}
+
+function field(obj, key, { multiline = false, cls = '', rich = false, onChange } = {}) {
+  const f = multiline ? el('textarea', { value: obj[key], className: cls }) : el('input', { value: obj[key], className: cls })
+  if (rich) f.dataset.rich = ''
+  f.oninput = () => { obj[key] = f.value; setDirty(true); if (multiline) grow(f); if (key === 'title') renderNav(); onChange?.() }
+  if (multiline) {
+    requestAnimationFrame(() => grow(f))
+    // Notes-app lists: Enter carries "1. " / "- " / "• " on, Backspace takes a bare marker off.
+    f.addEventListener('keydown', (e) => {
+      if (e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return
+      const fn = e.key === 'Enter' && !e.shiftKey ? onEnter : e.key === 'Backspace' ? onBackspace : null
+      const edit = fn?.(f.value, f.selectionStart, f.selectionEnd)
+      if (!edit) return
+      e.preventDefault()
+      f.value = edit.value
+      f.setSelectionRange(edit.caret, edit.caret)
+      f.dispatchEvent(new Event('input'))
+    })
+  }
+  return f
+}
+
+function insertRow(at) {
+  const sel = el('select', { ariaLabel: 'Insert a block here' })
+  sel.append(el('option', { value: '', textContent: '+ insert' }))
+  for (const k in NAMES) if (!LISTS.includes(k)) sel.append(el('option', { value: k, textContent: NAMES[k] }))
+  sel.onchange = () => { if (!sel.value) return; modules[cur].blocks.splice(at, 0, fresh(sel.value)); setDirty(true); render(`[data-k="${at}"]`) }
+  return el('div', { className: 'ins' }, sel)
+}
+
+function listEditor(b, bi, preview) {
+  const wrapEl = el('div')
+  const refresh = () => fillPreview(preview, b)
+  b.items.forEach((it, ii) => {
+    const mk = el('span', { className: 'mk', textContent: b.type === 'ol' ? ii + 1 + '.' : b.type === 'dash' ? '–' : '•' })
+    const f = el('input', { value: it, placeholder: 'List item' })
+    f.dataset.rich = ''; f.dataset.k = `${bi}:${ii}`
+    f.oninput = () => { b.items[ii] = f.value; setDirty(true); refresh() }
+    f.onkeydown = (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault()
+        const pos = f.selectionStart
+        b.items[ii] = f.value.slice(0, pos); b.items.splice(ii + 1, 0, f.value.slice(pos))
+        setDirty(true); render(`[data-k="${bi}:${ii + 1}"]`, 0)
+      } else if (e.key === 'Backspace' && f.value === '' && b.items.length > 1) {
+        e.preventDefault()
+        b.items.splice(ii, 1); setDirty(true); render(`[data-k="${bi}:${Math.max(0, ii - 1)}"]`, 'end')
+      } else if (e.key === 'ArrowUp' && ii > 0 && !e.altKey) { e.preventDefault(); wrapEl.querySelectorAll('input')[ii - 1].focus() }
+      else if (e.key === 'ArrowDown' && ii < b.items.length - 1 && !e.altKey) { e.preventDefault(); wrapEl.querySelectorAll('input')[ii + 1].focus() }
+    }
+    const del = el('button', { type: 'button', textContent: '✕', title: 'Remove item', className: 'danger' })
+    del.setAttribute('aria-label', 'Remove item')
+    del.onclick = () => { b.items.splice(ii, 1); if (!b.items.length) b.items.push(''); setDirty(true); render() }
+    wrapEl.append(el('div', { className: 'item' }, mk, f, del))
+  })
+  const add = el('button', { type: 'button', className: 'addi', textContent: '+ item' })
+  add.onclick = () => { b.items.push(''); setDirty(true); render(`[data-k="${bi}:${b.items.length - 1}"]`) }
+  wrapEl.append(add)
+  return wrapEl
+}
+
+function colourInput(value, onChange) {
+  const c = el('input', { type: 'color', value })
+  c.oninput = () => onChange(c.value.toLowerCase())
+  return c
+}
+
+function undertoneEditor(b, box) {
+  const preview = el('div', { className: 'ut-preview' })
+  const refresh = () => { setDirty(true); renderUndertones(preview, b.items) }
+  const wrap = el('div', { className: 'ut-ed' })
+  b.items.forEach((it, k) => {
+    it.suitsNote ??= ''
+    it.risks ??= []
+    delete it.suits
+    const card = el('div', { className: 'ut-item' })
+    const name = el('input', { value: it.name, placeholder: 'Name' })
+    name.oninput = () => { it.name = name.value; refresh() }
+    const jew = el('select', { ariaLabel: 'Jewellery' })
+    for (const j of ['Gold', 'Silver', 'Both']) jew.append(el('option', { value: j, textContent: j, selected: j === it.jewellery }))
+    jew.onchange = () => { it.jewellery = jew.value; refresh() }
+    const desc = el('input', { value: it.description, placeholder: 'Short description' })
+    desc.oninput = () => { it.description = desc.value; refresh() }
+    const cols = el('div', { className: 'ut-cols' })
+    it.colours.forEach((c, ci) => cols.append(colourInput(c, (v) => { it.colours[ci] = v; refresh() })))
+    const spot = el('textarea', { value: it.spot.join('\n'), placeholder: 'One point per line' })
+    spot.oninput = () => { it.spot = spot.value.split('\n').map((x) => x.trim()).filter(Boolean); refresh() }
+    const note = el('input', { value: it.suitsNote || '', placeholder: 'e.g. Shades marked W, G or golden' })
+    note.oninput = () => { it.suitsNote = note.value; refresh() }
+    const risks = el('textarea', { value: (it.risks || []).join('\n'), placeholder: 'One per line, e.g. Can look orange' })
+    risks.oninput = () => { it.risks = risks.value.split('\n').map((x) => x.trim()).filter(Boolean); refresh() }
+    const tools = el('div', { className: 'ut-row' })
+    const mv = (txt, label, fn) => { const btn = el('button', { type: 'button', textContent: txt, title: label }); btn.setAttribute('aria-label', label); btn.onclick = fn; return btn }
+    tools.append(
+      mv('↑ Move up', 'Move card up', () => { if (k > 0) { [b.items[k - 1], b.items[k]] = [b.items[k], b.items[k - 1]]; refresh(); render() } }),
+      mv('↓ Move down', 'Move card down', () => { if (k < b.items.length - 1) { [b.items[k + 1], b.items[k]] = [b.items[k], b.items[k + 1]]; refresh(); render() } }),
+    )
+    if (b.items.length > 1) {
+      const del = mv('Remove card', 'Remove card', () => { b.items.splice(k, 1); refresh(); render() })
+      del.className = 'danger'
+      tools.append(del)
+    }
+    card.append(
+      el('div', { className: 'row2' }, el('div', {}, el('label', { className: 'lab', textContent: 'Name' }), name), el('div', {}, el('label', { className: 'lab', textContent: 'Jewellery tag' }), jew)),
+      el('label', { className: 'lab', textContent: 'Description' }), desc,
+      el('label', { className: 'lab', textContent: 'Swatch colours (tap to change)' }), cols,
+      el('label', { className: 'lab', textContent: 'How to spot it (one point per line)' }), spot,
+      el('label', { className: 'lab', textContent: 'Usually suits: the line under the jewellery (the earring and label come from the jewellery tag)' }), note,
+      el('label', { className: 'lab', textContent: 'What can go wrong (one per line)' }), risks,
+      tools,
+    )
+    wrap.append(card)
+  })
+  if (b.items.length < 8) {
+    const add = el('button', { type: 'button', textContent: '+ Add card' })
+    add.onclick = () => { b.items.push({ name: 'New', description: '', jewellery: 'Both', colours: ['#8a5a44', '#9b6b52', '#ac7c60', '#bd8d6e', '#ce9e7c'], spot: [], suitsNote: '', risks: [] }); refresh(); render() }
+    wrap.append(add)
+  }
+  box.append(el('div', { className: 'tag', textContent: NAMES[b.type] + ' (tap a card in the preview to try it)' }), preview, wrap)
+  renderUndertones(preview, b.items)
+}
+
+function render(focusSel, caret) {
+  renderNav()
+  const m = modules[cur], main = $('main'); main.replaceChildren()
+  const open = el('a', { href: '/new/' + (cur + 1), target: '_blank', textContent: 'Open in app ↗' })
+  main.append(el('p', { className: 'kick' }, el('span', { textContent: 'Module ' + (cur + 1) }), open))
+  main.append(el('label', { className: 'lab', textContent: 'Title (also on the card in the New tab)' }), field(m, 'title', { cls: 't-title' }))
+  main.append(el('label', { className: 'lab', textContent: 'Subtitle' }), field(m, 'subtitle', { cls: 't-sub' }))
+  m.blocks.forEach((b, i) => {
+    main.append(insertRow(i))
+    const box = el('div', { className: 'block b-' + b.type })
+    box.dataset.k = String(i)
+    const tools = el('div', { className: 'tools' })
+    const mk = (txt, label, fn, extra = '') => { const btn = el('button', { type: 'button', textContent: txt, title: label, className: extra }); btn.setAttribute('aria-label', label); btn.onclick = fn; return btn }
+    tools.append(
+      mk('↑', 'Move up', () => { if (i > 0) { [m.blocks[i - 1], m.blocks[i]] = [m.blocks[i], m.blocks[i - 1]]; setDirty(true); render() } }),
+      mk('↓', 'Move down', () => { if (i < m.blocks.length - 1) { [m.blocks[i + 1], m.blocks[i]] = [m.blocks[i], m.blocks[i + 1]]; setDirty(true); render() } }),
+      mk('✕', 'Delete block', () => { m.blocks.splice(i, 1); setDirty(true); render() }, 'danger'),
+    )
+    box.append(tools)
+    if (b.type === 'undertones') {
+      undertoneEditor(b, box)
+    } else if (LISTS.includes(b.type)) {
+      // A list can switch style without retyping it.
+      const kind = el('select', { ariaLabel: 'List style' })
+      for (const k of LISTS) kind.append(el('option', { value: k, textContent: NAMES[k], selected: k === b.type }))
+      kind.style.cssText = 'min-height:28px;height:30px;font-size:12px;padding:0 8px;margin-bottom:6px'
+      kind.onchange = () => { b.type = kind.value; setDirty(true); render() }
+      const preview = el('div', { className: 'preview' })
+      fillPreview(preview, b)
+      box.append(kind, listEditor(b, i, preview), preview)
+    } else if (b.type === 'infographic' || b.type === 'video') {
+      box.append(el('div', { className: 'tag', textContent: NAMES[b.type] }), el('div', { className: 'box ' + b.type, textContent: b.type === 'video' ? '▶ Video' : 'Infographic' }), el('label', { className: 'lab', textContent: 'Caption' }), field(b, 'caption', { rich: true }))
+    } else if (b.type in INTERACTIVE) {
+      box.append(el('div', { className: 'tag', textContent: 'Interactive' }), el('div', { className: 'box infographic', textContent: INTERACTIVE[b.type] + ' (shown in the app; open the module to try it)' }))
+    } else if (b.type === 'h2') {
+      box.append(el('div', { className: 'tag', textContent: NAMES[b.type] }), field(b, 'text'))
+    } else {
+      const preview = el('div', { className: 'preview' })
+      const show = () => { fillPreview(preview, b); preview.hidden = !/[*\n]/.test(b.text) && !LISTY.test(b.text) }
+      box.append(el('div', { className: 'tag', textContent: NAMES[b.type] }), field(b, 'text', { multiline: true, rich: true, onChange: show }), preview)
+      show()
+    }
+    main.append(box)
+  })
+  const add = el('div', { className: 'add' }, el('span', { textContent: 'Add to the end:' }))
+  for (const k in NAMES) { if (LISTS.includes(k)) continue; const btn = el('button', { type: 'button', textContent: '+ ' + NAMES[k] }); btn.onclick = () => { m.blocks.push(fresh(k)); setDirty(true); render(`[data-k="${m.blocks.length - 1}"]`) }; add.append(btn) }
+  main.append(add)
+  if (modules.length > 1) {
+    const del = el('button', { type: 'button', className: 'danger', textContent: 'Delete this module' })
+    del.onclick = () => { if (!window.confirm('Delete Module ' + (cur + 1) + ' and all its text?')) return; modules.splice(cur, 1); cur = Math.max(0, cur - 1); setDirty(true); render() }
+    main.append(el('div', { className: 'add' }, del))
+  }
+  main.append(el('p', { className: 'help', textContent: 'Select words and press B or I (or Ctrl+B / Ctrl+I) to make them bold or italic. For a list, start a line with "1. ", "- " or "• ": Enter carries it on, Enter on an empty item ends it, Shift+Enter makes a plain new line. Save writes to src/content/new-modules.ts and the app updates straight away; going live still needs a push. Ctrl+S saves.' }))
+  if (focusSel) {
+    const t = main.querySelector(focusSel)
+    const f = t?.matches('input,textarea') ? t : t?.querySelector('input,textarea')
+    if (f) { f.focus(); const p = caret === 'end' ? f.value.length : caret ?? f.value.length; f.setSelectionRange(p, p) }
+  }
+}
+
+async function save() {
+  if (!dirty) return
+  $('save').disabled = true; status('Saving…')
+  try {
+    const r = await fetch('/__dev/save-modules', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Content-Version': contentVersion }, body: JSON.stringify(modules) })
+    const j = await r.json().catch(() => ({}))
+    if (!r.ok) throw new Error(j.error || 'Save failed (' + r.status + ')')
+    contentVersion = j.version || contentVersion
+    dirty = false; status('Saved ✓ ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }), 'ok')
+  } catch (e) { $('save').disabled = false; status(e.message || 'Save failed', 'err') }
+}
+
+$('save').onclick = save
+document.addEventListener('keydown', (e) => {
+  if (!(e.ctrlKey || e.metaKey)) return
+  const k = e.key.toLowerCase()
+  if (k === 's') { e.preventDefault(); save() }
+  else if ((k === 'b' || k === 'i') && e.target.matches?.('[data-rich]')) { e.preventDefault(); wrap(e.target, k === 'b' ? '**' : '*') }
+})
+window.addEventListener('beforeunload', (e) => { if (dirty) e.preventDefault() })
+
+fetch('/__dev/modules').then((r) => { if (!r.ok) throw new Error(); contentVersion = r.headers.get('X-Content-Version') || ''; return r.json() }).then((data) => { modules = data; status('All saved'); render() }).catch(() => status('Could not load the modules. Is `npm run dev` running?', 'err'))
+}
+</script>
+</body>
+</html>

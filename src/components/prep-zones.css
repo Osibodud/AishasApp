@@ -1,0 +1,134 @@
+.pz {
+  margin: 1.5rem 0;
+}
+.pz-track {
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+.pz-track::-webkit-scrollbar {
+  display: none;
+}
+.pz-slide {
+  flex: 0 0 100%;
+  margin: 0;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+.pz-face {
+  position: relative;
+  aspect-ratio: var(--pz-aspect, 900 / 822);
+  border-radius: 1.1rem;
+  overflow: hidden;
+  background: #d9c9c6;
+  box-shadow: 0 6px 20px rgb(43 35 33 / 0.12);
+}
+.pz-img,
+.pz-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.pz-img {
+  display: block;
+  object-fit: cover;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  pointer-events: none;
+}
+.pz-layer {
+  animation: pz-in 0.5s ease both;
+}
+@keyframes pz-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Satin sweep: a soft band of light that crosses the zone, clipped to the zone's own shape. */
+.pz-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-mask-image: var(--pz-src);
+  mask-image: var(--pz-src);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  background: linear-gradient(
+    105deg,
+    transparent 38%,
+    rgb(255 255 255 / 0.3) 50%,
+    transparent 62%
+  );
+  background-size: 260% 100%;
+  background-position: 130% 0;
+  opacity: 0;
+}
+.pz-oil .pz-sheen {
+  background-image: linear-gradient(105deg, transparent 38%, rgb(255 246 200 / 0.28) 50%, transparent 62%);
+}
+.pz-slide.is-active .pz-sheen {
+  opacity: 1;
+  animation: pz-sweep 4.2s ease-in-out 0.4s infinite;
+}
+@keyframes pz-sweep {
+  0% {
+    background-position: 130% 0;
+  }
+  55%,
+  100% {
+    background-position: -30% 0;
+  }
+}
+
+.pz-slide figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0 0.15rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #8a6f72;
+}
+.pz-slide figcaption strong {
+  color: var(--text, #2b2321);
+  font-size: 0.95rem;
+}
+/* emoji-sized drop / oil icon sitting right beside the title */
+.pz-ico {
+  display: inline-block;
+  height: 1.25em;
+  width: auto;
+  margin-right: 0.3em;
+  vertical-align: -0.28em;
+  -webkit-user-select: none;
+  user-select: none;
+  pointer-events: none;
+}
+.pz-ico + .pz-ico {
+  margin-left: -0.05em;
+}
+
+/* Dots use the Beauty ID card's .idc-dots; only the spacing under the face is set here. */
+.pz .idc-dots {
+  margin: 0.8rem 0 0.2rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pz-slide.is-active .pz-sheen {
+    animation: none;
+    opacity: 0;
+  }
+  .pz-layer {
+    animation: none;
+  }
+}

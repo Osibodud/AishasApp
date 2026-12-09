@@ -58,8 +58,8 @@ describe('My Vanity', () => {
     useProfileStore.getState().setUndertone('Warm')
     inRouter(<Vanity />)
     expect(screen.getByText('Warm')).toBeTruthy()
-    fireEvent.click(screen.getByLabelText(/Checklist point 1 /))
-    expect(screen.getByText('1 of 10 done')).toBeTruthy()
+    fireEvent.click(screen.getAllByRole('checkbox')[0]!)
+    expect(useProfileStore.getState().checklistState['check-1']).toBe(true)
   })
 })
 

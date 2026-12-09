@@ -1,0 +1,30 @@
+/* Small round arrow button at the end of a sentence: {{link:https://…}} in module text. */
+.module-link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.45em;
+  height: 1.45em;
+  margin-left: 0.3em;
+  vertical-align: -0.28em;
+  border-radius: 50%;
+  background: #fbe3e5;
+  border: 1.5px solid #d4707a;
+  color: #d4707a;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.15s, background 0.15s;
+}
+.module-link-btn svg {
+  width: 90%;
+  height: 90%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.module-link-btn:active {
+  transform: scale(0.9);
+  background: #d4707a;
+  color: #fff;
+}

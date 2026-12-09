@@ -4,7 +4,6 @@ import { compareSession } from '../lib/session'
 import { getSupabase } from '../lib/supabase'
 import { claimDevice, clearLocalToken, fetchRemoteToken, readLocalToken } from './device-session'
 import { useGuideStore } from './guide-store'
-import { useProfileStore } from './profile-store'
 
 /**
  * loading: reading the cached session (show splash, never flash the login card)
@@ -41,7 +40,7 @@ export function markFreshLogin(isFresh = true): void {
 
 function clearProtected() {
   useGuideStore.getState().clear()
-  useProfileStore.getState().reset()
+  // The Face Card (quiz results, shade notes, ticks) stays on this device across sign-outs.
 }
 
 type DeviceOutcome = 'ok' | 'sign-out' | 'grace' | 'error'

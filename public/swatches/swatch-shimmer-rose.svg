@@ -1,0 +1,382 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600">
+<defs>
+  <linearGradient id="g-shimmer-rose-0" x1="0" x2="410" y1="0" y2="0" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#843043" stop-opacity="1"/>
+    <stop offset="0.55" stop-color="#8e3448" stop-opacity="1"/>
+    <stop offset="0.82" stop-color="#943e51" stop-opacity="0.82"/>
+    <stop offset="1" stop-color="#943e51" stop-opacity="0.42"/>
+  </linearGradient>
+  <filter id="f-shimmer-rose-0" x="-12%" y="-45%" width="124%" height="190%" color-interpolation-filters="sRGB">
+    <!-- Soft hand wobble on the edge, plus a fine ragged grain. -->
+    <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="4" seed="465" result="edgeN"/>
+    <feDisplacementMap in="SourceGraphic" in2="edgeN" scale="9" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+    <!-- Drag lines run along the stroke. -->
+    <feTurbulence type="fractalNoise" baseFrequency="0.004 0.22" numOctaves="4" seed="472" result="streakRaw"/>
+    <feColorMatrix in="streakRaw" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="streak"/>
+    <!-- Coverage: solid where there is plenty of product, breaking up into streaks at the dry tail. -->
+    <feComposite in="shape" in2="streak" operator="arithmetic" k2="1" k3="0.9" k4="-0.795" result="maskRaw"/>
+    <feComponentTransfer in="maskRaw" result="mask"><feFuncA type="linear" slope="3.4"/></feComponentTransfer>
+    <!-- How dry each spot is (more towards the tail), used to strengthen the drag lines there. -->
+    <feColorMatrix in="shape" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.45" result="dryness"/>
+    <feColorMatrix in="streakRaw" type="matrix" values="0 0 0 0 0.16  0 0 0 0 0.03  0 0 0 0 0.07  -0.384 0 0 0 0.20800000000000002" result="dragAll"/>
+    <feComposite in="dragAll" in2="dryness" operator="arithmetic" k1="0.75" k2="0.35" result="drag"/>
+    <!-- Pigment builds up along the rims. -->
+    <feGaussianBlur in="mask" stdDeviation="4" result="maskBlur"/>
+    <feComposite in="mask" in2="maskBlur" operator="arithmetic" k2="1" k3="-1" result="rimA"/>
+    <feFlood flood-color="#60212e" flood-opacity="0.28"/>
+    <feComposite in2="rimA" operator="in" result="rim"/>
+    <!-- Body: the product sits in a soft rounded layer that catches one broad highlight. -->
+    <feGaussianBlur in="mask" stdDeviation="9" result="dome"/>
+    <feComposite in="dome" in2="streak" operator="arithmetic" k2="1" k3="0.2" result="bump"/>
+    <feSpecularLighting in="bump" surfaceScale="6" specularConstant="1.15" specularExponent="18" lighting-color="#fff6f4" result="specRaw">
+      <feDistantLight azimuth="250" elevation="42"/>
+    </feSpecularLighting>
+    <feComponentTransfer in="specRaw" result="specA"><feFuncA type="linear" slope="0.75"/></feComponentTransfer>
+    <!-- No shine where the product has worn thin. -->
+    <feColorMatrix in="shape" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 2.6 -1.4" result="thick"/>
+    <feComposite in="specA" in2="thick" operator="in" result="spec"/>
+    <feDiffuseLighting in="bump" surfaceScale="6" diffuseConstant="1" lighting-color="#fff" result="diffRaw">
+      <feDistantLight azimuth="250" elevation="52"/>
+    </feDiffuseLighting>
+    <feTurbulence type="turbulence" baseFrequency="0.9" numOctaves="1" seed="468" result="glitRaw"/>
+    <feColorMatrix in="glitRaw" type="matrix" values="0 0 0 0 1  0 0 0 0 0.97  0 0 0 0 0.92  9 0 0 0 -5.040000000000001" result="glitter"/>
+    <feMerge result="paint">
+      <feMergeNode in="shape"/>
+      <feMergeNode in="drag"/>
+      <feMergeNode in="rim"/>
+    </feMerge>
+    <feBlend in="paint" in2="diffRaw" mode="multiply" result="lit"/>
+    <feComposite in="lit" in2="paint" operator="arithmetic" k2="0.35" k3="0.65" result="shaded"/>
+    <feMerge result="painted">
+      <feMergeNode in="shaded"/>
+      <feMergeNode in="spec"/>
+      <feMergeNode in="glitter"/>
+    </feMerge>
+    <feComposite in="painted" in2="mask" operator="in" result="swatch"/>
+    <!-- The product has a little thickness, so it lifts off the surface. -->
+    <feGaussianBlur in="mask" stdDeviation="2.5" result="sb"/>
+    <feOffset in="sb" dx="0" dy="2" result="so"/>
+    <feFlood flood-color="#3a1a22" flood-opacity="0.14"/>
+    <feComposite in2="so" operator="in" result="shadow"/>
+    <feMerge><feMergeNode in="shadow"/><feMergeNode in="swatch"/></feMerge>
+  </filter>
+  <linearGradient id="g-shimmer-rose-1" x1="0" x2="410" y1="0" y2="0" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#9b4356" stop-opacity="1"/>
+    <stop offset="0.55" stop-color="#a8495d" stop-opacity="1"/>
+    <stop offset="0.82" stop-color="#ac5265" stop-opacity="0.82"/>
+    <stop offset="1" stop-color="#ac5265" stop-opacity="0.42"/>
+  </linearGradient>
+  <filter id="f-shimmer-rose-1" x="-12%" y="-45%" width="124%" height="190%" color-interpolation-filters="sRGB">
+    <!-- Soft hand wobble on the edge, plus a fine ragged grain. -->
+    <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="4" seed="285" result="edgeN"/>
+    <feDisplacementMap in="SourceGraphic" in2="edgeN" scale="9" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+    <!-- Drag lines run along the stroke. -->
+    <feTurbulence type="fractalNoise" baseFrequency="0.004 0.22" numOctaves="4" seed="292" result="streakRaw"/>
+    <feColorMatrix in="streakRaw" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="streak"/>
+    <!-- Coverage: solid where there is plenty of product, breaking up into streaks at the dry tail. -->
+    <feComposite in="shape" in2="streak" operator="arithmetic" k2="1" k3="0.9" k4="-0.795" result="maskRaw"/>
+    <feComponentTransfer in="maskRaw" result="mask"><feFuncA type="linear" slope="3.4"/></feComponentTransfer>
+    <!-- How dry each spot is (more towards the tail), used to strengthen the drag lines there. -->
+    <feColorMatrix in="shape" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.45" result="dryness"/>
+    <feColorMatrix in="streakRaw" type="matrix" values="0 0 0 0 0.16  0 0 0 0 0.03  0 0 0 0 0.07  -0.384 0 0 0 0.20800000000000002" result="dragAll"/>
+    <feComposite in="dragAll" in2="dryness" operator="arithmetic" k1="0.75" k2="0.35" result="drag"/>
+    <!-- Pigment builds up along the rims. -->
+    <feGaussianBlur in="mask" stdDeviation="4" result="maskBlur"/>
+    <feComposite in="mask" in2="maskBlur" operator="arithmetic" k2="1" k3="-1" result="rimA"/>
+    <feFlood flood-color="#6f2d3b" flood-opacity="0.28"/>
+    <feComposite in2="rimA" operator="in" result="rim"/>
+    <!-- Body: the product sits in a soft rounded layer that catches one broad highlight. -->
+    <feGaussianBlur in="mask" stdDeviation="9" result="dome"/>
+    <feComposite in="dome" in2="streak" operator="arithmetic" k2="1" k3="0.2" result="bump"/>
+    <feSpecularLighting in="bump" surfaceScale="6" specularConstant="1.15" specularExponent="18" lighting-color="#fff6f4" result="specRaw">
+      <feDistantLight azimuth="250" elevation="42"/>
+    </feSpecularLighting>
+    <feComponentTransfer in="specRaw" result="specA"><feFuncA type="linear" slope="0.75"/></feComponentTransfer>
+    <!-- No shine where the product has worn thin. -->
+    <feColorMatrix in="shape" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 2.6 -1.4" result="thick"/>
+    <feComposite in="specA" in2="thick" operator="in" result="spec"/>
+    <feDiffuseLighting in="bump" surfaceScale="6" diffuseConstant="1" lighting-color="#fff" result="diffRaw">
+      <feDistantLight azimuth="250" elevation="52"/>
+    </feDiffuseLighting>
+    <feTurbulence type="turbulence" baseFrequency="0.9" numOctaves="1" seed="288" result="glitRaw"/>
+    <feColorMatrix in="glitRaw" type="matrix" values="0 0 0 0 1  0 0 0 0 0.97  0 0 0 0 0.92  9 0 0 0 -5.040000000000001" result="glitter"/>
+    <feMerge result="paint">
+      <feMergeNode in="shape"/>
+      <feMergeNode in="drag"/>
+      <feMergeNode in="rim"/>
+    </feMerge>
+    <feBlend in="paint" in2="diffRaw" mode="multiply" result="lit"/>
+    <feComposite in="lit" in2="paint" operator="arithmetic" k2="0.35" k3="0.65" result="shaded"/>
+    <feMerge result="painted">
+      <feMergeNode in="shaded"/>
+      <feMergeNode in="spec"/>
+      <feMergeNode in="glitter"/>
+    </feMerge>
+    <feComposite in="painted" in2="mask" operator="in" result="swatch"/>
+    <!-- The product has a little thickness, so it lifts off the surface. -->
+    <feGaussianBlur in="mask" stdDeviation="2.5" result="sb"/>
+    <feOffset in="sb" dx="0" dy="2" result="so"/>
+    <feFlood flood-color="#3a1a22" flood-opacity="0.14"/>
+    <feComposite in2="so" operator="in" result="shadow"/>
+    <feMerge><feMergeNode in="shadow"/><feMergeNode in="swatch"/></feMerge>
+  </filter>
+  <linearGradient id="g-shimmer-rose-2" x1="0" x2="410" y1="0" y2="0" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#ae5969" stop-opacity="1"/>
+    <stop offset="0.55" stop-color="#bd6273" stop-opacity="1"/>
+    <stop offset="0.82" stop-color="#c06a7a" stop-opacity="0.82"/>
+    <stop offset="1" stop-color="#c06a7a" stop-opacity="0.42"/>
+  </linearGradient>
+  <filter id="f-shimmer-rose-2" x="-12%" y="-45%" width="124%" height="190%" color-interpolation-filters="sRGB">
+    <!-- Soft hand wobble on the edge, plus a fine ragged grain. -->
+    <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="4" seed="833" result="edgeN"/>
+    <feDisplacementMap in="SourceGraphic" in2="edgeN" scale="9" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+    <!-- Drag lines run along the stroke. -->
+    <feTurbulence type="fractalNoise" baseFrequency="0.004 0.22" numOctaves="4" seed="840" result="streakRaw"/>
+    <feColorMatrix in="streakRaw" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="streak"/>
+    <!-- Coverage: solid where there is plenty of product, breaking up into streaks at the dry tail. -->
+    <feComposite in="shape" in2="streak" operator="arithmetic" k2="1" k3="0.9" k4="-0.795" result="maskRaw"/>
+    <feComponentTransfer in="maskRaw" result="mask"><feFuncA type="linear" slope="3.4"/></feComponentTransfer>
+    <!-- How dry each spot is (more towards the tail), used to strengthen the drag lines there. -->
+    <feColorMatrix in="shape" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.45" result="dryness"/>
+    <feColorMatrix in="streakRaw" type="matrix" values="0 0 0 0 0.16  0 0 0 0 0.03  0 0 0 0 0.07  -0.384 0 0 0 0.20800000000000002" result="dragAll"/>
+    <feComposite in="dragAll" in2="dryness" operator="arithmetic" k1="0.75" k2="0.35" result="drag"/>
+    <!-- Pigment builds up along the rims. -->
+    <feGaussianBlur in="mask" stdDeviation="4" result="maskBlur"/>
+    <feComposite in="mask" in2="maskBlur" operator="arithmetic" k2="1" k3="-1" result="rimA"/>
+    <feFlood flood-color="#7c3c48" flood-opacity="0.28"/>
+    <feComposite in2="rimA" operator="in" result="rim"/>
+    <!-- Body: the product sits in a soft rounded layer that catches one broad highlight. -->
+    <feGaussianBlur in="mask" stdDeviation="9" result="dome"/>
+    <feComposite in="dome" in2="streak" operator="arithmetic" k2="1" k3="0.2" result="bump"/>
+    <feSpecularLighting in="bump" surfaceScale="6" specularConstant="1.15" specularExponent="18" lighting-color="#fff6f4" result="specRaw">
+      <feDistantLight azimuth="250" elevation="42"/>
+    </feSpecularLighting>
+    <feComponentTransfer in="specRaw" result="specA"><feFuncA type="linear" slope="0.75"/></feComponentTransfer>
+    <!-- No shine where the product has worn thin. -->
+    <feColorMatrix in="shape" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 2.6 -1.4" result="thick"/>
+    <feComposite in="specA" in2="thick" operator="in" result="spec"/>
+    <feDiffuseLighting in="bump" surfaceScale="6" diffuseConstant="1" lighting-color="#fff" result="diffRaw">
+      <feDistantLight azimuth="250" elevation="52"/>
+    </feDiffuseLighting>
+    <feTurbulence type="turbulence" baseFrequency="0.9" numOctaves="1" seed="836" result="glitRaw"/>
+    <feColorMatrix in="glitRaw" type="matrix" values="0 0 0 0 1  0 0 0 0 0.97  0 0 0 0 0.92  9 0 0 0 -5.040000000000001" result="glitter"/>
+    <feMerge result="paint">
+      <feMergeNode in="shape"/>
+      <feMergeNode in="drag"/>
+      <feMergeNode in="rim"/>
+    </feMerge>
+    <feBlend in="paint" in2="diffRaw" mode="multiply" result="lit"/>
+    <feComposite in="lit" in2="paint" operator="arithmetic" k2="0.35" k3="0.65" result="shaded"/>
+    <feMerge result="painted">
+      <feMergeNode in="shaded"/>
+      <feMergeNode in="spec"/>
+      <feMergeNode in="glitter"/>
+    </feMerge>
+    <feComposite in="painted" in2="mask" operator="in" result="swatch"/>
+    <!-- The product has a little thickness, so it lifts off the surface. -->
+    <feGaussianBlur in="mask" stdDeviation="2.5" result="sb"/>
+    <feOffset in="sb" dx="0" dy="2" result="so"/>
+    <feFlood flood-color="#3a1a22" flood-opacity="0.14"/>
+    <feComposite in2="so" operator="in" result="shadow"/>
+    <feMerge><feMergeNode in="shadow"/><feMergeNode in="swatch"/></feMerge>
+  </filter>
+  <linearGradient id="g-shimmer-rose-3" x1="0" x2="410" y1="0" y2="0" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#bc6f7c" stop-opacity="1"/>
+    <stop offset="0.55" stop-color="#cc7a88" stop-opacity="1"/>
+    <stop offset="0.82" stop-color="#cf818e" stop-opacity="0.82"/>
+    <stop offset="1" stop-color="#cf818e" stop-opacity="0.42"/>
+  </linearGradient>
+  <filter id="f-shimmer-rose-3" x="-12%" y="-45%" width="124%" height="190%" color-interpolation-filters="sRGB">
+    <!-- Soft hand wobble on the edge, plus a fine ragged grain. -->
+    <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="4" seed="11" result="edgeN"/>
+    <feDisplacementMap in="SourceGraphic" in2="edgeN" scale="9" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+    <!-- Drag lines run along the stroke. -->
+    <feTurbulence type="fractalNoise" baseFrequency="0.004 0.22" numOctaves="4" seed="18" result="streakRaw"/>
+    <feColorMatrix in="streakRaw" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="streak"/>
+    <!-- Coverage: solid where there is plenty of product, breaking up into streaks at the dry tail. -->
+    <feComposite in="shape" in2="streak" operator="arithmetic" k2="1" k3="0.9" k4="-0.795" result="maskRaw"/>
+    <feComponentTransfer in="maskRaw" result="mask"><feFuncA type="linear" slope="3.4"/></feComponentTransfer>
+    <!-- How dry each spot is (more towards the tail), used to strengthen the drag lines there. -->
+    <feColorMatrix in="shape" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.45" result="dryness"/>
+    <feColorMatrix in="streakRaw" type="matrix" values="0 0 0 0 0.16  0 0 0 0 0.03  0 0 0 0 0.07  -0.384 0 0 0 0.20800000000000002" result="dragAll"/>
+    <feComposite in="dragAll" in2="dryness" operator="arithmetic" k1="0.75" k2="0.35" result="drag"/>
+    <!-- Pigment builds up along the rims. -->
+    <feGaussianBlur in="mask" stdDeviation="4" result="maskBlur"/>
+    <feComposite in="mask" in2="maskBlur" operator="arithmetic" k2="1" k3="-1" result="rimA"/>
+    <feFlood flood-color="#854b55" flood-opacity="0.28"/>
+    <feComposite in2="rimA" operator="in" result="rim"/>
+    <!-- Body: the product sits in a soft rounded layer that catches one broad highlight. -->
+    <feGaussianBlur in="mask" stdDeviation="9" result="dome"/>
+    <feComposite in="dome" in2="streak" operator="arithmetic" k2="1" k3="0.2" result="bump"/>
+    <feSpecularLighting in="bump" surfaceScale="6" specularConstant="1.15" specularExponent="18" lighting-color="#fff6f4" result="specRaw">
+      <feDistantLight azimuth="250" elevation="42"/>
+    </feSpecularLighting>
+    <feComponentTransfer in="specRaw" result="specA"><feFuncA type="linear" slope="0.75"/></feComponentTransfer>
+    <!-- No shine where the product has worn thin. -->
+    <feColorMatrix in="shape" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 2.6 -1.4" result="thick"/>
+    <feComposite in="specA" in2="thick" operator="in" result="spec"/>
+    <feDiffuseLighting in="bump" surfaceScale="6" diffuseConstant="1" lighting-color="#fff" result="diffRaw">
+      <feDistantLight azimuth="250" elevation="52"/>
+    </feDiffuseLighting>
+    <feTurbulence type="turbulence" baseFrequency="0.9" numOctaves="1" seed="14" result="glitRaw"/>
+    <feColorMatrix in="glitRaw" type="matrix" values="0 0 0 0 1  0 0 0 0 0.97  0 0 0 0 0.92  9 0 0 0 -5.040000000000001" result="glitter"/>
+    <feMerge result="paint">
+      <feMergeNode in="shape"/>
+      <feMergeNode in="drag"/>
+      <feMergeNode in="rim"/>
+    </feMerge>
+    <feBlend in="paint" in2="diffRaw" mode="multiply" result="lit"/>
+    <feComposite in="lit" in2="paint" operator="arithmetic" k2="0.35" k3="0.65" result="shaded"/>
+    <feMerge result="painted">
+      <feMergeNode in="shaded"/>
+      <feMergeNode in="spec"/>
+      <feMergeNode in="glitter"/>
+    </feMerge>
+    <feComposite in="painted" in2="mask" operator="in" result="swatch"/>
+    <!-- The product has a little thickness, so it lifts off the surface. -->
+    <feGaussianBlur in="mask" stdDeviation="2.5" result="sb"/>
+    <feOffset in="sb" dx="0" dy="2" result="so"/>
+    <feFlood flood-color="#3a1a22" flood-opacity="0.14"/>
+    <feComposite in2="so" operator="in" result="shadow"/>
+    <feMerge><feMergeNode in="shadow"/><feMergeNode in="swatch"/></feMerge>
+  </filter>
+  <linearGradient id="g-shimmer-rose-4" x1="0" x2="410" y1="0" y2="0" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#c88792" stop-opacity="1"/>
+    <stop offset="0.55" stop-color="#d995a0" stop-opacity="1"/>
+    <stop offset="0.82" stop-color="#db9aa5" stop-opacity="0.82"/>
+    <stop offset="1" stop-color="#db9aa5" stop-opacity="0.42"/>
+  </linearGradient>
+  <filter id="f-shimmer-rose-4" x="-12%" y="-45%" width="124%" height="190%" color-interpolation-filters="sRGB">
+    <!-- Soft hand wobble on the edge, plus a fine ragged grain. -->
+    <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="4" seed="10" result="edgeN"/>
+    <feDisplacementMap in="SourceGraphic" in2="edgeN" scale="9" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+    <!-- Drag lines run along the stroke. -->
+    <feTurbulence type="fractalNoise" baseFrequency="0.004 0.22" numOctaves="4" seed="17" result="streakRaw"/>
+    <feColorMatrix in="streakRaw" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="streak"/>
+    <!-- Coverage: solid where there is plenty of product, breaking up into streaks at the dry tail. -->
+    <feComposite in="shape" in2="streak" operator="arithmetic" k2="1" k3="0.9" k4="-0.795" result="maskRaw"/>
+    <feComponentTransfer in="maskRaw" result="mask"><feFuncA type="linear" slope="3.4"/></feComponentTransfer>
+    <!-- How dry each spot is (more towards the tail), used to strengthen the drag lines there. -->
+    <feColorMatrix in="shape" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.45" result="dryness"/>
+    <feColorMatrix in="streakRaw" type="matrix" values="0 0 0 0 0.16  0 0 0 0 0.03  0 0 0 0 0.07  -0.384 0 0 0 0.20800000000000002" result="dragAll"/>
+    <feComposite in="dragAll" in2="dryness" operator="arithmetic" k1="0.75" k2="0.35" result="drag"/>
+    <!-- Pigment builds up along the rims. -->
+    <feGaussianBlur in="mask" stdDeviation="4" result="maskBlur"/>
+    <feComposite in="mask" in2="maskBlur" operator="arithmetic" k2="1" k3="-1" result="rimA"/>
+    <feFlood flood-color="#8d5b63" flood-opacity="0.28"/>
+    <feComposite in2="rimA" operator="in" result="rim"/>
+    <!-- Body: the product sits in a soft rounded layer that catches one broad highlight. -->
+    <feGaussianBlur in="mask" stdDeviation="9" result="dome"/>
+    <feComposite in="dome" in2="streak" operator="arithmetic" k2="1" k3="0.2" result="bump"/>
+    <feSpecularLighting in="bump" surfaceScale="6" specularConstant="1.15" specularExponent="18" lighting-color="#fff6f4" result="specRaw">
+      <feDistantLight azimuth="250" elevation="42"/>
+    </feSpecularLighting>
+    <feComponentTransfer in="specRaw" result="specA"><feFuncA type="linear" slope="0.75"/></feComponentTransfer>
+    <!-- No shine where the product has worn thin. -->
+    <feColorMatrix in="shape" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 2.6 -1.4" result="thick"/>
+    <feComposite in="specA" in2="thick" operator="in" result="spec"/>
+    <feDiffuseLighting in="bump" surfaceScale="6" diffuseConstant="1" lighting-color="#fff" result="diffRaw">
+      <feDistantLight azimuth="250" elevation="52"/>
+    </feDiffuseLighting>
+    <feTurbulence type="turbulence" baseFrequency="0.9" numOctaves="1" seed="13" result="glitRaw"/>
+    <feColorMatrix in="glitRaw" type="matrix" values="0 0 0 0 1  0 0 0 0 0.97  0 0 0 0 0.92  9 0 0 0 -5.040000000000001" result="glitter"/>
+    <feMerge result="paint">
+      <feMergeNode in="shape"/>
+      <feMergeNode in="drag"/>
+      <feMergeNode in="rim"/>
+    </feMerge>
+    <feBlend in="paint" in2="diffRaw" mode="multiply" result="lit"/>
+    <feComposite in="lit" in2="paint" operator="arithmetic" k2="0.35" k3="0.65" result="shaded"/>
+    <feMerge result="painted">
+      <feMergeNode in="shaded"/>
+      <feMergeNode in="spec"/>
+      <feMergeNode in="glitter"/>
+    </feMerge>
+    <feComposite in="painted" in2="mask" operator="in" result="swatch"/>
+    <!-- The product has a little thickness, so it lifts off the surface. -->
+    <feGaussianBlur in="mask" stdDeviation="2.5" result="sb"/>
+    <feOffset in="sb" dx="0" dy="2" result="so"/>
+    <feFlood flood-color="#3a1a22" flood-opacity="0.14"/>
+    <feComposite in2="so" operator="in" result="shadow"/>
+    <feMerge><feMergeNode in="shadow"/><feMergeNode in="swatch"/></feMerge>
+  </filter>
+  <linearGradient id="g-shimmer-rose-5" x1="0" x2="410" y1="0" y2="0" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#d3a1a7" stop-opacity="1"/>
+    <stop offset="0.55" stop-color="#e6b2b8" stop-opacity="1"/>
+    <stop offset="0.82" stop-color="#e7b6bc" stop-opacity="0.82"/>
+    <stop offset="1" stop-color="#e7b6bc" stop-opacity="0.42"/>
+  </linearGradient>
+  <filter id="f-shimmer-rose-5" x="-12%" y="-45%" width="124%" height="190%" color-interpolation-filters="sRGB">
+    <!-- Soft hand wobble on the edge, plus a fine ragged grain. -->
+    <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="4" seed="71" result="edgeN"/>
+    <feDisplacementMap in="SourceGraphic" in2="edgeN" scale="9" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+    <!-- Drag lines run along the stroke. -->
+    <feTurbulence type="fractalNoise" baseFrequency="0.004 0.22" numOctaves="4" seed="78" result="streakRaw"/>
+    <feColorMatrix in="streakRaw" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="streak"/>
+    <!-- Coverage: solid where there is plenty of product, breaking up into streaks at the dry tail. -->
+    <feComposite in="shape" in2="streak" operator="arithmetic" k2="1" k3="0.9" k4="-0.795" result="maskRaw"/>
+    <feComponentTransfer in="maskRaw" result="mask"><feFuncA type="linear" slope="3.4"/></feComponentTransfer>
+    <!-- How dry each spot is (more towards the tail), used to strengthen the drag lines there. -->
+    <feColorMatrix in="shape" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.45" result="dryness"/>
+    <feColorMatrix in="streakRaw" type="matrix" values="0 0 0 0 0.16  0 0 0 0 0.03  0 0 0 0 0.07  -0.384 0 0 0 0.20800000000000002" result="dragAll"/>
+    <feComposite in="dragAll" in2="dryness" operator="arithmetic" k1="0.75" k2="0.35" result="drag"/>
+    <!-- Pigment builds up along the rims. -->
+    <feGaussianBlur in="mask" stdDeviation="4" result="maskBlur"/>
+    <feComposite in="mask" in2="maskBlur" operator="arithmetic" k2="1" k3="-1" result="rimA"/>
+    <feFlood flood-color="#946c72" flood-opacity="0.28"/>
+    <feComposite in2="rimA" operator="in" result="rim"/>
+    <!-- Body: the product sits in a soft rounded layer that catches one broad highlight. -->
+    <feGaussianBlur in="mask" stdDeviation="9" result="dome"/>
+    <feComposite in="dome" in2="streak" operator="arithmetic" k2="1" k3="0.2" result="bump"/>
+    <feSpecularLighting in="bump" surfaceScale="6" specularConstant="1.15" specularExponent="18" lighting-color="#fff6f4" result="specRaw">
+      <feDistantLight azimuth="250" elevation="42"/>
+    </feSpecularLighting>
+    <feComponentTransfer in="specRaw" result="specA"><feFuncA type="linear" slope="0.75"/></feComponentTransfer>
+    <!-- No shine where the product has worn thin. -->
+    <feColorMatrix in="shape" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 2.6 -1.4" result="thick"/>
+    <feComposite in="specA" in2="thick" operator="in" result="spec"/>
+    <feDiffuseLighting in="bump" surfaceScale="6" diffuseConstant="1" lighting-color="#fff" result="diffRaw">
+      <feDistantLight azimuth="250" elevation="52"/>
+    </feDiffuseLighting>
+    <feTurbulence type="turbulence" baseFrequency="0.9" numOctaves="1" seed="74" result="glitRaw"/>
+    <feColorMatrix in="glitRaw" type="matrix" values="0 0 0 0 1  0 0 0 0 0.97  0 0 0 0 0.92  9 0 0 0 -5.040000000000001" result="glitter"/>
+    <feMerge result="paint">
+      <feMergeNode in="shape"/>
+      <feMergeNode in="drag"/>
+      <feMergeNode in="rim"/>
+    </feMerge>
+    <feBlend in="paint" in2="diffRaw" mode="multiply" result="lit"/>
+    <feComposite in="lit" in2="paint" operator="arithmetic" k2="0.35" k3="0.65" result="shaded"/>
+    <feMerge result="painted">
+      <feMergeNode in="shaded"/>
+      <feMergeNode in="spec"/>
+      <feMergeNode in="glitter"/>
+    </feMerge>
+    <feComposite in="painted" in2="mask" operator="in" result="swatch"/>
+    <!-- The product has a little thickness, so it lifts off the surface. -->
+    <feGaussianBlur in="mask" stdDeviation="2.5" result="sb"/>
+    <feOffset in="sb" dx="0" dy="2" result="so"/>
+    <feFlood flood-color="#3a1a22" flood-opacity="0.14"/>
+    <feComposite in2="so" operator="in" result="shadow"/>
+    <feMerge><feMergeNode in="shadow"/><feMergeNode in="swatch"/></feMerge>
+  </filter>
+</defs>
+  <g transform="translate(122.3 465.3) rotate(-56.8)">
+    <path d="M 14 -59.6 Q 14 -59.6 24.9 -58.2 Q 35.9 -56.8 46.8 -56.5 Q 57.7 -56.3 68.6 -56.3 Q 79.6 -56.4 90.5 -56.1 Q 101.4 -55.8 112.3 -55 Q 123.3 -54.2 134.2 -54.9 Q 145.1 -55.6 156.1 -54.7 Q 167 -53.8 177.9 -52.6 Q 188.8 -51.3 199.8 -50.4 Q 210.7 -49.5 221.6 -48.5 Q 232.5 -47.5 243.5 -48.4 Q 254.4 -49.3 265.3 -48.9 Q 276.3 -48.4 287.2 -47.5 Q 298.1 -46.6 309 -47.3 Q 320 -48 330.9 -47.4 Q 341.8 -46.8 352.7 -46.9 Q 404.3 -32.9 391 6.9 Q 398.5 31.3 363.7 44.7 Q 363.7 44.7 352.7 45 Q 341.8 45.3 330.9 46.7 Q 320 48 309 49.9 Q 298.1 51.9 287.2 51.6 Q 276.3 51.3 265.3 50.6 Q 254.4 49.9 243.5 51.3 Q 232.5 52.8 221.6 53.2 Q 210.7 53.7 199.8 54.6 Q 188.8 55.6 177.9 56.7 Q 167 57.9 156.1 57.2 Q 145.1 56.5 134.2 56.6 Q 123.3 56.8 112.3 57.2 Q 101.4 57.6 90.5 57.4 Q 79.6 57.2 68.6 57.9 Q 57.7 58.7 46.8 58.1 Q 35.9 57.5 24.9 58.2 C -4 46.4 -10 -17.4 14 -59.6 Z" fill="url(#g-shimmer-rose-0)" filter="url(#f-shimmer-rose-0)"/>
+  </g>
+  <g transform="translate(270.6 468) rotate(-59.4)">
+    <path d="M 14 -53.8 Q 14 -53.8 25.6 -52.7 Q 37.2 -51.6 48.8 -50.9 Q 60.4 -50.3 72 -51.7 Q 83.6 -53.1 95.2 -53.4 Q 106.8 -53.7 118.4 -53.8 Q 130 -53.9 141.6 -52.6 Q 153.2 -51.2 164.8 -51 Q 176.4 -50.8 188 -50.7 Q 199.6 -50.6 211.2 -49.6 Q 222.8 -48.5 234.4 -47.7 Q 246 -46.9 257.6 -46.8 Q 269.2 -46.6 280.8 -46.8 Q 292.4 -46.9 304 -46.5 Q 315.6 -46 327.2 -44.3 Q 338.8 -42.6 350.4 -42 Q 362 -41.5 373.6 -41.7 Q 423.1 -29.3 414.2 -16 Q 417.7 28.5 385.2 40.7 Q 385.2 40.7 373.6 41.5 Q 362 42.2 350.4 43.3 Q 338.8 44.3 327.2 45.3 Q 315.6 46.2 304 45.7 Q 292.4 45.2 280.8 45.9 Q 269.2 46.6 257.6 47.4 Q 246 48.2 234.4 49.7 Q 222.8 51.2 211.2 51.9 Q 199.6 52.7 188 53.6 Q 176.4 54.5 164.8 54.2 Q 153.2 53.8 141.6 53.5 Q 130 53.2 118.4 52.5 Q 106.8 51.8 95.2 52.2 Q 83.6 52.6 72 52.7 Q 60.4 52.7 48.8 51.8 Q 37.2 50.9 25.6 51.6 C -4 43.3 -10 -16.2 14 -53.8 Z" fill="url(#g-shimmer-rose-1)" filter="url(#f-shimmer-rose-1)"/>
+  </g>
+  <g transform="translate(418.9 465.1) rotate(-60.3)">
+    <path d="M 14 -58 Q 14 -58 25 -57.9 Q 36.1 -57.8 47.1 -58.4 Q 58.1 -59 69.1 -58.5 Q 80.2 -58.1 91.2 -56.4 Q 102.2 -54.8 113.2 -53.9 Q 124.3 -53.1 135.3 -53.3 Q 146.3 -53.5 157.3 -52.3 Q 168.4 -51 179.4 -51.6 Q 190.4 -52.2 201.5 -52.8 Q 212.5 -53.3 223.5 -53.5 Q 234.5 -53.8 245.6 -53.4 Q 256.6 -53 267.6 -52 Q 278.6 -51 289.7 -49.3 Q 300.7 -47.7 311.7 -48.1 Q 322.8 -48.6 333.8 -48.1 Q 344.8 -47.7 355.8 -46.1 Q 406.5 -31.2 394.5 -1.4 Q 400.8 28.9 366.9 41.2 Q 366.9 41.2 355.8 41.2 Q 344.8 41.1 333.8 41.8 Q 322.8 42.5 311.7 43.5 Q 300.7 44.5 289.7 45.8 Q 278.6 47 267.6 47.7 Q 256.6 48.4 245.6 50.1 Q 234.5 51.9 223.5 51.2 Q 212.5 50.5 201.5 51.3 Q 190.4 52 179.4 53.2 Q 168.4 54.3 157.3 54.9 Q 146.3 55.4 135.3 55.5 Q 124.3 55.5 113.2 55.9 Q 102.2 56.4 91.2 56 Q 80.2 55.5 69.1 56 Q 58.1 56.4 47.1 56.9 Q 36.1 57.3 25 57.3 C -4 45.3 -10 -17 14 -58 Z" fill="url(#g-shimmer-rose-2)" filter="url(#f-shimmer-rose-2)"/>
+  </g>
+  <g transform="translate(563.3 470.3) rotate(-58.8)">
+    <path d="M 14 -55.5 Q 14 -55.5 25.6 -54.8 Q 37.2 -54 48.8 -54.4 Q 60.4 -54.8 72 -55.5 Q 83.5 -56.2 95.1 -55.8 Q 106.7 -55.4 118.3 -55.6 Q 129.9 -55.9 141.5 -54.6 Q 153.1 -53.4 164.7 -54 Q 176.3 -54.6 187.9 -53.8 Q 199.5 -53 211 -51.5 Q 222.6 -50.1 234.2 -48.6 Q 245.8 -47.1 257.4 -47.4 Q 269 -47.7 280.6 -47.4 Q 292.2 -47 303.8 -46 Q 315.4 -45 327 -44.1 Q 338.5 -43.2 350.1 -41.9 Q 361.7 -40.5 373.3 -39.5 Q 423 -26.9 413.9 -9 Q 417.6 32.3 384.9 46.2 Q 384.9 46.2 373.3 46 Q 361.7 45.9 350.1 45.5 Q 338.5 45.2 327 45.8 Q 315.4 46.3 303.8 45.7 Q 292.2 45.1 280.6 46.3 Q 269 47.4 257.4 48.4 Q 245.8 49.4 234.2 50.8 Q 222.6 52.2 211 52.3 Q 199.5 52.3 187.9 52.2 Q 176.3 52.1 164.7 52.9 Q 153.1 53.7 141.5 53.3 Q 129.9 52.9 118.3 52.9 Q 106.7 52.9 95.1 52.9 Q 83.5 52.9 72 53.3 Q 60.4 53.8 48.8 53.7 Q 37.2 53.5 25.6 53.3 C -4 43.6 -10 -16.3 14 -55.5 Z" fill="url(#g-shimmer-rose-3)" filter="url(#f-shimmer-rose-3)"/>
+  </g>
+  <g transform="translate(711.7 478.6) rotate(-56.2)">
+    <path d="M 14 -58.8 Q 14 -58.8 25 -58.5 Q 35.9 -58.1 46.9 -57.9 Q 57.9 -57.6 68.8 -58.7 Q 79.8 -59.7 90.7 -59.8 Q 101.7 -60 112.7 -60.1 Q 123.6 -60.2 134.6 -58.9 Q 145.6 -57.5 156.5 -57.5 Q 167.5 -57.6 178.4 -56.8 Q 189.4 -55.9 200.4 -55.4 Q 211.3 -54.8 222.3 -53.4 Q 233.3 -51.9 244.2 -51.2 Q 255.2 -50.5 266.1 -51.5 Q 277.1 -52.5 288.1 -52.6 Q 299 -52.7 310 -52.1 Q 321 -51.6 331.9 -51.1 Q 342.9 -50.5 353.9 -48.8 Q 407.4 -32.9 392.3 15.7 Q 401.3 35 364.8 49.9 Q 364.8 49.9 353.9 49.7 Q 342.9 49.4 331.9 49.5 Q 321 49.5 310 48.3 Q 299 47 288.1 47.9 Q 277.1 48.8 266.1 50.2 Q 255.2 51.6 244.2 53.5 Q 233.3 55.3 222.3 56.1 Q 211.3 57 200.4 58.1 Q 189.4 59.2 178.4 59 Q 167.5 58.8 156.5 59 Q 145.6 59.3 134.6 60.1 Q 123.6 60.8 112.7 61.3 Q 101.7 61.9 90.7 62.2 Q 79.8 62.6 68.8 62.9 Q 57.9 63.2 46.9 63.1 Q 35.9 63 25 62.7 C -4 48.7 -10 -18.3 14 -58.8 Z" fill="url(#g-shimmer-rose-4)" filter="url(#f-shimmer-rose-4)"/>
+  </g>
+  <g transform="translate(869.5 482.2) rotate(-57.5)">
+    <path d="M 14 -62.7 Q 14 -62.7 25 -62.3 Q 36.1 -61.9 47.1 -61.3 Q 58.1 -60.7 69.1 -59.5 Q 80.2 -58.2 91.2 -58.6 Q 102.2 -59 113.3 -57.5 Q 124.3 -56.1 135.3 -57.1 Q 146.3 -58.2 157.4 -57.1 Q 168.4 -56 179.4 -56.1 Q 190.4 -56.3 201.5 -54.9 Q 212.5 -53.6 223.5 -54 Q 234.6 -54.4 245.6 -54.1 Q 256.6 -53.8 267.6 -52.4 Q 278.7 -51 289.7 -51.6 Q 300.7 -52.1 311.8 -51.9 Q 322.8 -51.7 333.8 -50.5 Q 344.8 -49.2 355.9 -48.7 Q 409.2 -33.8 394.5 3.2 Q 403.2 32 366.9 45.7 Q 366.9 45.7 355.9 45.6 Q 344.8 45.4 333.8 47 Q 322.8 48.5 311.8 48.8 Q 300.7 49 289.7 50.3 Q 278.7 51.7 267.6 52.1 Q 256.6 52.6 245.6 52.1 Q 234.6 51.7 223.5 53.2 Q 212.5 54.7 201.5 54.6 Q 190.4 54.5 179.4 54.5 Q 168.4 54.6 157.4 55.5 Q 146.3 56.3 135.3 57.9 Q 124.3 59.4 113.3 58.4 Q 102.2 57.4 91.2 57.9 Q 80.2 58.5 69.1 58.4 Q 58.1 58.2 47.1 58.7 Q 36.1 59.3 25 58.7 C -4 48.4 -10 -18.1 14 -62.7 Z" fill="url(#g-shimmer-rose-5)" filter="url(#f-shimmer-rose-5)"/>
+  </g>
+</svg>

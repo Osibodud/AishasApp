@@ -2,7 +2,7 @@
 
 /**
  * Aisha's colour-coded placement zones, drawn over the face photo.
- * Coordinates are in the photo's own units (200 x 236, see public/aisha-face.jpg), so the
+ * Coordinates are in the photo's own units (200 x 236, see public/aisha-face.webp), so the
  * zones stay on the face at any screen size. Names and colours are the UI's colour code;
  * the teaching text for each step comes from the guide content, not from here.
  */
@@ -30,7 +30,7 @@ export interface Zone {
   shapes: (faceShape: FaceShape) => ZoneShape[]
 }
 
-export const PHOTO = { src: '/aisha-face.jpg', width: 200, height: 236 }
+export const PHOTO = { src: '/aisha-face.webp', width: 200, height: 236 }
 
 const UNDER_EYES: ZoneShape[] = [
   { d: 'M60 104 C70 99 92 99 100 104 C98 114 86 120 76 118 C66 116 60 110 60 104Z' },

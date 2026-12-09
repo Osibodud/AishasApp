@@ -1,0 +1,422 @@
+/* Undertone cards: frosted glass, 2 x 2, one opens full width. */
+.ut-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-flow: dense;
+  align-items: stretch;
+  gap: 12px;
+  margin: 1.25rem 0 1.5rem;
+  font-family: 'DM Sans', var(--font-body, system-ui), sans-serif;
+}
+.ut-card {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0.75rem 0.85rem 0.95rem;
+  border-radius: 1.4rem;
+  border: 1px solid rgb(255 255 255 / 0.7);
+  background: rgb(250 244 240 / 0.6);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow:
+    0 10px 26px rgb(212 112 122 / 0.16),
+    0 2px 6px rgb(120 60 70 / 0.06);
+  overflow: hidden;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: box-shadow 0.3s;
+}
+.ut-card:focus-visible {
+  outline: 3px solid #d4707a;
+  outline-offset: 2px;
+}
+.ut-top {
+  position: relative;
+  height: 96px;
+  margin: 0 -0.2rem 0.35rem;
+  display: flex;
+  align-items: center;
+}
+.ut-smears {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+}
+.ut-smears img {
+  display: block;
+  width: 100%;
+  height: auto;
+  -webkit-user-drag: none;
+}
+.ut-tag {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 7px 3px 4px;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 0.8);
+  background: rgb(255 255 255 / 0.55);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5a4245;
+}
+.ut-coin {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 -1px 1px rgb(0 0 0 / 0.18),
+    0 0 0 0.5px rgb(0 0 0 / 0.12);
+}
+.ut-coin-gold {
+  background: radial-gradient(circle at 35% 30%, #fff3c4, #d9b04c 55%, #a8812c);
+}
+.ut-coin-silver {
+  background: radial-gradient(circle at 35% 30%, #ffffff, #c9cbd0 55%, #8e9096);
+}
+.ut-coin-both {
+  background: linear-gradient(90deg, #d9b04c 0 50%, #c9cbd0 50% 100%);
+}
+.ut-name {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  color: #3a2a2c;
+}
+:is(.ut-grid, .ut-sheet) .ut-desc {
+  margin: 0.2rem 0 0;
+  padding-right: 2.2rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #8a6f72;
+  text-wrap: pretty;
+}
+.ut-plus {
+  position: absolute;
+  right: 0.7rem;
+  bottom: 0.7rem;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1.5px solid #d4707a;
+  background: rgb(255 255 255 / 0.4);
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.3s;
+}
+.ut-plus::before,
+.ut-plus::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 1.5px;
+  border-radius: 1px;
+  background: #d4707a;
+  transform: translate(-50%, -50%);
+}
+.ut-plus::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+.ut-more {
+  margin-top: 0.9rem;
+  animation: ut-in 0.4s 0.22s both cubic-bezier(0.22, 1, 0.36, 1);
+}
+:is(.ut-grid, .ut-sheet) .ut-more h4 {
+  margin: 0 0 0.35rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #d4707a;
+}
+:is(.ut-grid, .ut-sheet) .ut-more ul {
+  margin: 0 0 0.9rem;
+  padding-left: 1.1rem;
+}
+:is(.ut-grid, .ut-sheet) .ut-more li {
+  margin: 0 0 0.25rem;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: #4a3a3c;
+}
+.ut-more li::marker {
+  color: #d4707a;
+}
+/* 'Usually suits' and 'What can go wrong': soft pink frosted panels. */
+.ut-panel {
+  margin-top: 0.75rem;
+  padding: 0.75rem 0.85rem 0.8rem;
+  border-radius: 1.1rem;
+  border: 1px solid rgb(255 255 255 / 0.65);
+  background: rgb(252 226 228 / 0.55);
+}
+:is(.ut-grid, .ut-sheet) .ut-panel h4 {
+  margin-bottom: 0.5rem;
+}
+.ut-suits {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.ut-hoops {
+  display: flex;
+  flex: none;
+}
+.ut-hoops img {
+  display: block;
+  width: 46px;
+  height: auto;
+}
+/* Gold and silver side by side ("Both"): a little space between them. */
+.ut-hoops img + img {
+  margin-left: 8px;
+}
+.ut-suits > div > strong {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #2b2321;
+  line-height: 1.3;
+}
+.ut-suits > div > span {
+  display: block;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: #7a6266;
+}
+:is(.ut-grid, .ut-sheet) ul.ut-risks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+:is(.ut-grid, .ut-sheet) ul.ut-risks li {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0.2rem 0;
+  border-radius: 0;
+  background: none;
+  border: 0;
+  font-size: 0.86rem;
+  line-height: 1.35;
+  color: #4a3a3c;
+}
+.ut-warn {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid #d4707a;
+  color: #d4707a;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1;
+}
+@keyframes ut-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ut-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ut-more {
+    animation: none;
+  }
+  .ut-plus {
+    transition: none;
+  }
+}
+
+/* A card that has been opened is drawn by the pop-up instead. */
+.ut-card.is-away {
+  visibility: hidden;
+}
+
+/* The pop-up: above everything, with the page dimmed and blurred behind it. */
+.ut-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+}
+.ut-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgb(70 30 38 / 0.28);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  touch-action: none;
+}
+.ut-sheet {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: min(92vw, 384px);
+  max-height: 84dvh;
+  transform: translate(-50%, -50%);
+  overflow: hidden;
+  border-radius: 1.6rem;
+  border: 1px solid rgb(255 255 255 / 0.8);
+  background: rgb(252 246 243 / 0.97);
+  box-shadow:
+    0 30px 70px rgb(90 30 45 / 0.35),
+    0 6px 18px rgb(90 30 45 / 0.15);
+  font-family: 'DM Sans', var(--font-body, system-ui), sans-serif;
+  color: #3a2a2c;
+  will-change: transform;
+}
+.ut-sheet-inner {
+  max-height: 84dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.9rem 1rem 1.15rem;
+}
+.ut-sheet .ut-top {
+  height: 120px;
+}
+.ut-sheet .ut-smears {
+  width: 88%;
+  margin: 0 auto;
+}
+.ut-sheet .ut-desc {
+  padding-right: 0;
+}
+.ut-close {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 2;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1.5px solid #d4707a;
+  background: rgb(255 255 255 / 0.75);
+  cursor: pointer;
+}
+.ut-close::before,
+.ut-close::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 1.5px;
+  border-radius: 1px;
+  background: #d4707a;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.ut-close::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+.ut-close:focus-visible {
+  outline: 3px solid #d4707a;
+  outline-offset: 2px;
+}
+
+/* "Looks like on ... skin": swipeable rectangular photos with pink pagination dots. */
+.ut-looks-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: 0.6rem;
+}
+.ut-looks-track::-webkit-scrollbar {
+  display: none;
+}
+.ut-looks-track img {
+  flex: none;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 309 / 170;
+  object-fit: cover;
+  scroll-snap-align: center;
+  border-radius: 0.6rem;
+  -webkit-user-drag: none;
+}
+.ut-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin-top: 0.55rem;
+}
+.ut-dots button {
+  box-sizing: border-box;
+  flex: none;
+  width: 5px;
+  min-width: 0;
+  height: 5px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(90 66 69 / 0.22);
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+.ut-dots button.is-on {
+  background: #d4707a;
+  box-shadow: 0 0 4px 1px rgb(212 112 122 / 0.75), 0 0 9px 2px rgb(212 112 122 / 0.35);
+}
+
+/* Smoother swiping: gentle snap, no scroll chaining, photos ease in and out, title fades. */
+.ut-looks-track {
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.ut-looks-track img {
+  scroll-snap-stop: always;
+  opacity: 0.55;
+  transform: scale(0.96);
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ut-looks-track img.is-on {
+  opacity: 1;
+  transform: scale(1);
+}
+.ut-looks-title {
+  animation: ut-title-in 0.4s ease both;
+}
+@keyframes ut-title-in {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ut-looks-track { scroll-behavior: auto; }
+  .ut-looks-track img, .ut-looks-title { transition: none; animation: none; }
+}

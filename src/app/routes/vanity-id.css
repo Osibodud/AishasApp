@@ -1,0 +1,187 @@
+/* Beauty ID card: a real pink membership card, standard bank-card shape (85.6 x 54 mm). */
+.id-card {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 24rem;
+  margin: 0 auto;
+  aspect-ratio: 1.586 / 1;
+  min-height: 0;
+  padding: 0.85rem 1rem 0.7rem;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 1.1rem;
+  border: 1px solid rgb(255 255 255 / 0.65);
+  color: #4a2a30;
+  background:
+    radial-gradient(90% 70% at 0% 0%, rgb(255 255 255 / 0.55), transparent 60%),
+    radial-gradient(70% 90% at 100% 100%, rgb(214 120 130 / 0.35), transparent 65%),
+    linear-gradient(135deg, #ffe3e2 0%, #fccbca 45%, #f3a8ad 100%);
+  box-shadow:
+    0 14px 30px rgb(212 112 122 / 0.35),
+    0 2px 6px rgb(120 60 70 / 0.12),
+    inset 0 1px 0 rgb(255 255 255 / 0.8),
+    inset 0 -1px 0 rgb(200 100 110 / 0.25);
+}
+.id-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / 0.28) 48%, transparent 60%);
+  pointer-events: none;
+}
+.id-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.id-brand {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  text-align: left;
+  font-family: var(--font-editorial);
+  font-weight: 400;
+  font-size: 1.15rem;
+  line-height: 1.1;
+}
+.id-chip {
+  width: 2rem;
+  height: 1.45rem;
+  border-radius: 0.3rem;
+  background: linear-gradient(135deg, #fff1d6, #e8c98a 55%, #c9a35a);
+  box-shadow: inset 0 0 0 1px rgb(120 80 20 / 0.25);
+}
+.id-member {
+  margin: 0.1rem 0 0.45rem;
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+.id-traits {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: min-content;
+  align-content: start;
+  column-gap: 0.9rem;
+  row-gap: 0.4rem;
+  font-size: inherit;
+}
+.id-traits > div {
+  min-width: 0;
+}
+.id-traits dt {
+  font-size: 0.5rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+.id-traits dd {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.2;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.id-muted {
+  opacity: 0.6;
+  font-weight: 500;
+}
+.id-flag {
+  display: inline-block;
+  margin-left: 0.3rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  font-size: 0.55rem;
+  font-weight: 700;
+  vertical-align: 1px;
+  background: rgb(255 255 255 / 0.55);
+}
+.id-foot {
+  margin: 0.3rem 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.65rem;
+  text-align: left;
+  opacity: 0.85;
+}
+.id-progress {
+  display: flex;
+  gap: 3px;
+}
+.id-progress i {
+  width: 1rem;
+  height: 3px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.55);
+}
+.id-progress i.is-on {
+  background: rgb(74 42 48 / 0.7);
+}
+
+/* "Look for" advice and retake links live under the card so the card stays card-sized. */
+.id-notes {
+  max-width: 24rem;
+  margin: 0.8rem auto 0;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+.id-notes p {
+  margin: 0 0 0.35rem;
+}
+.id-retakes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
+}
+.id-retakes a {
+  color: inherit;
+  text-decoration: underline;
+  opacity: 0.75;
+}
+@media (max-width: 340px) {
+  .id-traits dd {
+    font-size: 0.72rem;
+  }
+}
+
+/* Mini undertone circles beside the name */
+.id-traits dd.id-undertone {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+}
+.id-swatch {
+  display: block;
+  width: 4.2rem;
+  height: auto;
+}
+
+.id-foot {
+  justify-content: flex-end;
+}
+
+/* Equal spacing: three equal-height rows, two equal columns, each field centred in its cell. */
+.id-traits {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  align-content: stretch;
+  align-items: center;
+  row-gap: 0;
+  column-gap: 0.9rem;
+}

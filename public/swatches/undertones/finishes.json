@@ -1,0 +1,32 @@
+[
+  {
+    "id": "flat",
+    "label": "Flat",
+    "note": "Clean flat circles, exactly like the guide strip."
+  },
+  {
+    "id": "domed",
+    "label": "Domed gloss",
+    "note": "Rounded and glossy, like a bead of cream or a lip balm pot."
+  },
+  {
+    "id": "powder",
+    "label": "Pressed powder pan",
+    "note": "Powder pressed into a metal pan, with a fine grain."
+  },
+  {
+    "id": "cream",
+    "label": "Cream smear",
+    "note": "A finger-swiped cream swatch with a soft sheen and drag lines."
+  },
+  {
+    "id": "chip",
+    "label": "Rounded chips",
+    "note": "Soft squares like paint chips, matte with a faint grain."
+  },
+  {
+    "id": "swipe",
+    "label": "Powder swipe",
+    "note": "A soft fingertip swipe of loose powder with feathered edges."
+  }
+]

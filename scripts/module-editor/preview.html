@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Module preview</title>
+</head>
+<body>
+<!-- Dev only: the real module page, without signing in, for checking text and layout. -->
+<div id="root"></div>
+<script type="module">
+import '/src/styles/global.css'
+import { createElement as h } from 'react'
+import { createRoot } from 'react-dom/client'
+import { createMemoryRouter, Outlet, RouterProvider } from 'react-router'
+import NewModule from '/src/app/routes/new-module.tsx'
+import NewPage from '/src/app/routes/new-page.tsx'
+
+const q = new URLSearchParams(location.search)
+// ?n=2 opens module 2; ?page=new opens the New tab's guides list.
+const start = q.get('page') === 'new' ? '/new' : '/new/' + (q.get('n') || '1')
+const Shell = () => h('div', { className: 'app-shell' }, h('div', { className: 'app-content' }, h(Outlet)))
+const router = createMemoryRouter(
+  [{ element: h(Shell), children: [{ path: 'new', element: h(NewPage) }, { path: 'new/:id', element: h(NewModule) }, { path: '*', element: h('p', null, 'Left the module.') }] }],
+  { initialEntries: [start] },
+)
+createRoot(document.getElementById('root')).render(h(RouterProvider, { router }))
+</script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 172">
+<defs>
+  <filter id="soft-shadow" x="-30%" y="-30%" width="160%" height="170%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="4"/>
+    <feOffset dy="4" result="o"/>
+    <feFlood flood-color="#3a2018" flood-opacity="0.22"/>
+    <feComposite in2="o" operator="in"/>
+    <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <!-- Fine powder grain: light and dark specks that average out to the base colour. -->
+  <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.2 0 0 0 -0.7" result="light"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.2 0 0 0 0.5" result="dark"/>
+    <feMerge result="specks"><feMergeNode in="light"/><feMergeNode in="dark"/></feMerge>
+    <feComposite in="specks" in2="SourceAlpha" operator="in" result="g"/>
+    <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="g"/></feMerge>
+  </filter>
+  <radialGradient id="dome-light" cx="0.36" cy="0.3" r="0.7">
+    <stop offset="0" stop-color="#fff" stop-opacity="0.42"/>
+    <stop offset="0.45" stop-color="#fff" stop-opacity="0.06"/>
+    <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="dome-shade" cx="0.42" cy="0.38" r="0.62">
+    <stop offset="0.6" stop-color="#1a0a06" stop-opacity="0"/>
+    <stop offset="1" stop-color="#1a0a06" stop-opacity="0.3"/>
+  </radialGradient>
+  <radialGradient id="pan-depth" cx="0.5" cy="0.62" r="0.55">
+    <stop offset="0.82" stop-color="#000" stop-opacity="0"/>
+    <stop offset="1" stop-color="#000" stop-opacity="0.28"/>
+  </radialGradient>
+  <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#f4f1ee"/>
+    <stop offset="0.35" stop-color="#bdb7b2"/>
+    <stop offset="0.55" stop-color="#e9e5e1"/>
+    <stop offset="1" stop-color="#8f8984"/>
+  </linearGradient>
+  <linearGradient id="chip-light" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fff" stop-opacity="0.16"/>
+    <stop offset="0.5" stop-color="#fff" stop-opacity="0"/>
+    <stop offset="1" stop-color="#000" stop-opacity="0.1"/>
+  </linearGradient>
+  <filter id="cream" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="9" result="e"/>
+    <feDisplacementMap in="SourceGraphic" in2="e" scale="7" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.012 0.2" numOctaves="3" seed="12" result="s"/>
+    <feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="sa"/>
+    <feGaussianBlur in="shape" stdDeviation="6" result="dome"/>
+    <feComposite in="dome" in2="sa" operator="arithmetic" k2="1" k3="0.18" result="bump"/>
+    <feSpecularLighting in="bump" surfaceScale="5" specularConstant="0.8" specularExponent="26" lighting-color="#fff" result="sp">
+      <feDistantLight azimuth="235" elevation="45"/>
+    </feSpecularLighting>
+    <feComponentTransfer in="sp" result="spec"><feFuncA type="linear" slope="0.45"/></feComponentTransfer>
+    <feColorMatrix in="s" type="matrix" values="0 0 0 0 0.1  0 0 0 0 0.04  0 0 0 0 0.02  -0.5 0 0 0 0.28" result="drag"/>
+    <feGaussianBlur in="shape" stdDeviation="3" result="sb"/>
+    <feComposite in="shape" in2="sb" operator="arithmetic" k2="1" k3="-1" result="rimA"/>
+    <feFlood flood-color="#1a0806" flood-opacity="0.35"/>
+    <feComposite in2="rimA" operator="in" result="rim"/>
+    <feMerge result="paint"><feMergeNode in="shape"/><feMergeNode in="drag"/><feMergeNode in="rim"/><feMergeNode in="spec"/></feMerge>
+    <feComposite in="paint" in2="shape" operator="in" result="swatch"/>
+    <feGaussianBlur in="shape" stdDeviation="2.5"/>
+    <feOffset dy="2" result="so"/>
+    <feFlood flood-color="#3a1a10" flood-opacity="0.16"/>
+    <feComposite in2="so" operator="in" result="shadow"/>
+    <feMerge><feMergeNode in="shadow"/><feMergeNode in="swatch"/></feMerge>
+  </filter>
+  <filter id="feather" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" seed="21" result="e"/>
+    <feDisplacementMap in="SourceGraphic" in2="e" scale="10" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feGaussianBlur in="d" stdDeviation="3.2" result="soft"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="5" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  2.4 0 0 0 -1.35" result="light"/>
+    <feComposite in="light" in2="soft" operator="in" result="g"/>
+    <feMerge><feMergeNode in="soft"/><feMergeNode in="g"/></feMerge>
+  </filter>
+</defs>
+  <g transform="rotate(-35.5 86 86)"><path d="M 136.4 92.3 Q 128.8 98.7 124.6 105.5 Q 120.3 112.4 108.7 114.2 Q 97.2 116 85 118.8 Q 72.8 121.5 64.8 115 Q 56.7 108.5 51.3 103.2 Q 46 97.8 43.4 91.9 Q 40.8 86 43 80 Q 45.1 73.9 50.3 68.2 Q 55.5 62.6 65.4 59.9 Q 75.3 57.3 86 57.5 Q 96.6 57.6 107.5 59.3 Q 118.5 61 128.1 65.9 Q 137.7 70.7 140.8 78.4 Q 143.9 86 136.4 92.3 Z" fill="#ac656f" filter="url(#feather)"/></g>
+  <g transform="rotate(-35.9 228 86)"><path d="M 278.2 92.8 Q 273.8 99.5 268.2 106.1 Q 262.7 112.7 250.8 114 Q 238.9 115.4 227.2 117.6 Q 215.4 119.9 204.5 116.1 Q 193.7 112.4 189.2 105.6 Q 184.8 98.8 183.7 92.4 Q 182.6 86 181 78.8 Q 179.3 71.6 186.6 65.7 Q 193.8 59.7 205.3 57.8 Q 216.8 55.9 227.4 57.4 Q 238 59 250.9 58.7 Q 263.7 58.5 265.9 66.3 Q 268.1 74.1 275.4 80.1 Q 282.6 86 278.2 92.8 Z" fill="#a65969" filter="url(#feather)"/></g>
+  <g transform="rotate(-24.5 370 86)"><path d="M 415.9 91.9 Q 410.1 97.9 409 106.5 Q 408 115.2 395.5 118.2 Q 383.1 121.2 370 121.2 Q 356.9 121.2 345.9 117.1 Q 335 113 330.6 105.9 Q 326.3 98.9 317.7 92.5 Q 309.2 86 318.4 79.7 Q 327.7 73.5 334.9 69 Q 342.1 64.5 350.8 61.1 Q 359.5 57.8 369.8 58.4 Q 380 59.1 389.1 61.7 Q 398.2 64.3 409.2 67.7 Q 420.2 71.2 421 78.6 Q 421.7 86 415.9 91.9 Z" fill="#733841" filter="url(#feather)"/></g>
+  <g transform="rotate(-31.3 512 86)"><path d="M 558.1 92.6 Q 556.8 99.2 552.8 106.8 Q 548.8 114.3 536 115.2 Q 523.2 116.2 512 116.2 Q 500.7 116.3 489.8 113.8 Q 478.9 111.4 468.7 106.6 Q 458.4 101.8 460.1 93.9 Q 461.8 86 463.1 79 Q 464.5 72 471.9 66.4 Q 479.3 60.8 489.2 56 Q 499 51.1 511.2 53.4 Q 523.3 55.6 532.4 59.5 Q 541.5 63.3 552.8 67 Q 564 70.6 561.7 78.3 Q 559.3 86 558.1 92.6 Z" fill="#90788e" filter="url(#feather)"/></g>
+  <g transform="rotate(-27.4 654 86)"><path d="M 707 92.8 Q 700.1 99.6 690.9 103.5 Q 681.8 107.4 673.3 111.3 Q 664.9 115.3 654.5 114.1 Q 644 112.8 630.2 113.9 Q 616.4 115 614.4 106.6 Q 612.4 98.3 611 92.1 Q 609.6 86 611.5 80 Q 613.3 74 618.5 68.3 Q 623.6 62.6 633.7 60.5 Q 643.8 58.4 655.5 54.4 Q 667.3 50.3 674.8 57.3 Q 682.3 64.3 691.8 68.1 Q 701.3 72 707.6 79 Q 713.9 86 707 92.8 Z" fill="#917077" filter="url(#feather)"/></g>
+</svg>

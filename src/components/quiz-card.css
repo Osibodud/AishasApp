@@ -1,0 +1,436 @@
+/* Undertone quiz: frosted blush card that expands inline inside the guide. */
+.uq {
+  margin: 1.25rem 0 1.5rem;
+  padding: 0.7rem;
+  border-radius: 1.4rem;
+  border: 1.5px solid #fccbca;
+  background: rgb(255 255 255 / 0.62);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow:
+    0 10px 26px rgb(212 112 122 / 0.16),
+    0 2px 6px rgb(120 60 70 / 0.06);
+  font-family: 'DM Sans', var(--font-body, system-ui), sans-serif;
+  color: var(--text, #2b2321);
+}
+.uq button {
+  font: inherit;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+}
+
+/* State 1: the invitation row */
+.uq-invite {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+.uq-badge {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  color: #8a4650;
+  background: linear-gradient(160deg, #ffe3e2, #fccbca 60%, #f5b6b5);
+  box-shadow:
+    inset 0 1.5px 0 rgb(255 255 255 / 0.85),
+    inset 0 -2px 3px rgb(200 100 105 / 0.25),
+    0 4px 10px rgb(212 112 122 / 0.25);
+}
+.uq-invite-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.uq-invite-text strong {
+  font-family: var(--font-editorial, serif);
+  font-weight: 400;
+  font-size: 1.02rem;
+  line-height: 1.2;
+}
+.uq-invite-text span {
+  font-size: 0.78rem;
+  color: var(--text-muted, #6f6560);
+}
+.uq-pill {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 36px;
+  padding: 0 0.95rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: linear-gradient(180deg, #ffe0df, #fccbca);
+  box-shadow:
+    inset 0 1.5px 0 rgb(255 255 255 / 0.85),
+    0 4px 10px rgb(212 112 122 / 0.28);
+}
+.uq-chev {
+  display: inline-block;
+  transition: transform 0.3s var(--ease, ease);
+}
+.uq[data-open] .uq-chev {
+  transform: rotate(180deg);
+}
+
+/* State 2: smooth inline expand */
+.uq-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s var(--ease, ease);
+}
+.uq[data-open] .uq-collapse {
+  grid-template-rows: 1fr;
+}
+.uq-collapse-inner {
+  min-height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  transition: visibility 0s 0.4s;
+}
+.uq[data-open] .uq-collapse-inner {
+  visibility: visible;
+  transition-delay: 0s;
+  padding-top: 0.9rem;
+}
+
+.uq-bar {
+  display: flex;
+  gap: 6px;
+  margin: 0 0 0.9rem;
+}
+.uq-bar span {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: rgb(43 35 33 / 0.1);
+  position: relative;
+  overflow: hidden;
+}
+.uq-bar span::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #fccbca;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease, ease);
+}
+.uq-bar span.is-done::after {
+  transform: scaleX(1);
+}
+
+.uq-question,
+.uq-result {
+  position: relative;
+  text-align: center;
+  animation: uq-in 0.55s var(--ease, ease) backwards;
+}
+@keyframes uq-in {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+}
+/* the answered question fades and drifts away before the next one arrives */
+.uq-question.is-leaving {
+  opacity: 0;
+  transform: translateX(-18px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+/* the card glides to the next question's height */
+.uq-stage {
+  overflow: hidden;
+  transition: height 0.5s var(--ease, ease);
+}
+.uq-stage-in {
+  padding-top: 0.2rem;
+}
+.uq-back {
+  position: absolute;
+  left: 0;
+  top: -0.1rem;
+  min-height: 32px;
+  padding: 0 0.4rem 0 0;
+  border: 0;
+  background: none;
+  font-size: 0.85rem;
+  color: var(--text-muted, #6f6560);
+}
+.uq-step {
+  margin: 0 0 0.3rem;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-faint, #8f8580);
+}
+.uq-prompt,
+.uq-result-title {
+  margin: 0 0 0.9rem;
+  font-family: var(--font-editorial, serif);
+  font-weight: 400;
+  font-size: 1.2rem;
+  line-height: 1.25;
+}
+.uq-result-title em {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 1.9rem;
+  color: #c4616c;
+}
+
+.uq-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+.uq-option {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 52px;
+  padding: 0.35rem 0.9rem 0.35rem 0.4rem;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 0.8);
+  background: rgb(250 244 240 / 0.7);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 12px rgb(212 112 122 / 0.12);
+  text-align: left;
+  transition:
+    transform 0.15s,
+    background 0.2s,
+    box-shadow 0.2s;
+}
+.uq-option:active {
+  transform: scale(0.975);
+}
+.uq-option.is-on {
+  background: linear-gradient(180deg, #ffe0df, #fccbca);
+  box-shadow:
+    inset 0 1.5px 0 rgb(255 255 255 / 0.85),
+    0 6px 16px rgb(212 112 122 / 0.3);
+}
+.uq-option-label {
+  flex: 1;
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+.uq-radio {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid rgb(43 35 33 / 0.3);
+  display: grid;
+  place-items: center;
+}
+.uq-option.is-on .uq-radio {
+  border-color: #c4616c;
+  background: #c4616c;
+}
+.uq-option.is-on .uq-radio::after {
+  content: '';
+  width: 6px;
+  height: 11px;
+  margin-top: -2px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.uq-swatch {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.6), 0 1px 3px rgb(0 0 0 / 0.12);
+}
+.uq-swatch-art {
+  background: none;
+}
+.uq-swatch-art svg {
+  display: block;
+}
+.uq-swatch-metal {
+  background: rgb(255 255 255 / 0.7);
+  gap: 0;
+}
+.uq-swatch-metal img {
+  height: 70%;
+  width: auto;
+  flex: none;
+}
+.uq-swatch-metal img + img {
+  margin-left: -3px;
+}
+.uq-swatch-fabric {
+  background: rgb(255 255 255 / 0.5);
+}
+.uq-fabric {
+  flex: 1;
+  height: 100%;
+}
+.uq-fabric-white {
+  background: repeating-linear-gradient(45deg, #ffffff, #ffffff 3px, #f1f4f8 3px, #f1f4f8 4px);
+}
+.uq-fabric-cream {
+  background: repeating-linear-gradient(45deg, #f6e7c8, #f6e7c8 3px, #eedcb6 3px, #eedcb6 4px);
+}
+
+.uq-hint {
+  margin: 0.9rem 0 0.1rem;
+  font-size: 0.74rem;
+  color: var(--text-muted, #6f6560);
+}
+
+/* State 3: result */
+.uq-banner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.9rem;
+  padding: 0.7rem;
+  border-radius: 1.1rem;
+  background: rgb(250 244 240 / 0.75);
+  border: 1px solid rgb(255 255 255 / 0.8);
+}
+.uq-banner img {
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+}
+.uq-letters {
+  font-size: 0.85rem;
+  color: var(--text-muted, #6f6560);
+}
+.uq-letters strong {
+  color: var(--text, #2b2321);
+}
+.uq-tie {
+  margin: 0 0 0.9rem;
+  font-size: 0.88rem;
+  font-style: italic;
+}
+.uq-save {
+  display: block;
+  width: 100%;
+  min-height: 50px;
+  border: 0;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.98rem;
+  background: linear-gradient(180deg, #ffe0df, #fccbca);
+  box-shadow:
+    inset 0 1.5px 0 rgb(255 255 255 / 0.85),
+    0 8px 18px rgb(200 110 110 / 0.28);
+  transition: transform 0.15s;
+}
+.uq-save:active:not(:disabled) {
+  transform: scale(0.975);
+}
+.uq-save:disabled {
+  cursor: default;
+  opacity: 0.8;
+}
+.uq-link {
+  margin-top: 0.4rem;
+  min-height: 40px;
+  border: 0;
+  background: none;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  color: var(--text-muted, #6f6560);
+}
+.uq-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.uq button:focus-visible {
+  outline: 3px solid #d4707a;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uq-collapse,
+  .uq-chev,
+  .uq-bar span::after,
+  .uq-option,
+  .uq-question,
+  .uq-result,
+  .uq-stage {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* Text-only answers (no swatch) */
+.uq-option.no-swatch {
+  padding-left: 1.1rem;
+}
+.uq-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 0 0 0.9rem;
+}
+.uq-chip {
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: rgb(255 224 223 / 0.9);
+  border: 1px solid rgb(255 255 255 / 0.8);
+}
+.uq-look {
+  margin: 0 0 0.9rem;
+  line-height: 1.45;
+}
+
+.uq-kit {
+  list-style: none;
+  margin: 0 0 0.9rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  text-align: left;
+}
+.uq-kit li {
+  padding: 0.6rem 0.9rem;
+  border-radius: 1rem;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  background: rgb(250 244 240 / 0.75);
+  border: 1px solid rgb(255 255 255 / 0.8);
+}
+.uq-inline-link {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+}

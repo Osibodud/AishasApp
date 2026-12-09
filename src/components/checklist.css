@@ -1,0 +1,101 @@
+.ck {
+  list-style: none;
+  margin: 0.4rem 0 1.2rem;
+  padding: 0;
+}
+.ck-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.45rem 0;
+  cursor: pointer;
+  position: relative;
+  -webkit-tap-highlight-color: transparent;
+}
+.ck-row input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.ck-box {
+  position: relative;
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: 0.05rem;
+  border: 2px solid #d9c3cb;
+  border-radius: 0.45rem;
+  background: #fff;
+  overflow: hidden;
+  transition: background 0.25s, border-color 0.25s;
+}
+.ck-box svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ck-box path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+}
+.ck-box::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.85) 50%, transparent 70%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+.ck-row input:checked ~ .ck-box {
+  background: linear-gradient(135deg, #e48b94, #d4707a);
+  border-color: #d4707a;
+}
+.ck-row input:checked ~ .ck-box path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.35s 0.08s ease-out;
+}
+.ck-row input:checked ~ .ck-box::after {
+  animation: ck-sheen 0.9s 0.15s ease-out;
+}
+@keyframes ck-sheen {
+  to {
+    transform: translateX(120%);
+  }
+}
+.ck-row input:focus-visible ~ .ck-box {
+  outline: 2px solid #d4707a;
+  outline-offset: 2px;
+}
+.ck-txt {
+  line-height: 1.5;
+  transition: color 0.3s;
+}
+.ck-line {
+  background: linear-gradient(#d4707a, #d4707a) no-repeat 0 58% / 0 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 0.4s 0.1s ease-out;
+}
+.ck-row input:checked ~ .ck-txt {
+  color: #b7a8b0;
+}
+.ck-row input:checked ~ .ck-txt .ck-line {
+  background-size: 100% 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ck-box,
+  .ck-box path,
+  .ck-txt,
+  .ck-line {
+    transition: none !important;
+  }
+  .ck-box::after {
+    animation: none !important;
+  }
+}

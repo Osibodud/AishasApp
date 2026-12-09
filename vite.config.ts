@@ -2,16 +2,19 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
+import { moduleEditor } from './scripts/module-editor/plugin.ts'
 
 export default defineConfig({
   plugins: [
     react(),
+    // Dev only: visual module text editor at /__dev/edit-modules (not in builds).
+    moduleEditor(),
     VitePWA({
       // 'prompt': a new build never silently swaps under the user; UpdatePrompt asks first.
       registerType: 'prompt',
       // Shell only: precache build assets. No runtime caching of Supabase or protected content.
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,jpg,woff2}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,jpg,webp,woff2}'],
         navigateFallback: 'index.html',
       },
       manifest: {
