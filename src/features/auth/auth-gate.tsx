@@ -1,4 +1,4 @@
-﻿import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { useGuideStore } from '../../store/guide-store'
 import { useSessionStore, type AuthStatus } from '../../store/session-store'
 import { A2hsBanner } from './a2hs-banner'
@@ -12,6 +12,23 @@ import { Watermark } from './watermark'
 
 // How long the background lingers under the fading-in app (matches the app's fade).
 const LEAVE_MS = 700
+// A fresh launch holds the loading screen this long, so it never just blinks past.
+const LAUNCH_HOLD_MS = 2500
+const LAUNCHED_KEY = 'bb-launched'
+
+/**
+ * True only on a true fresh launch (app hard-closed and reopened). sessionStorage survives the
+ * page being reloaded after backgrounding, but not the app being closed, so a reload skips the hold.
+ */
+function isFreshLaunch(): boolean {
+  try {
+    if (sessionStorage.getItem(LAUNCHED_KEY)) return false
+    sessionStorage.setItem(LAUNCHED_KEY, '1')
+    return true
+  } catch {
+    return false
+  }
+}
 
 export function AuthGate({ children }: { children: ReactNode }) {
   const status = useSessionStore((s) => s.status)
@@ -33,6 +50,7 @@ export function AuthGate({ children }: { children: ReactNode }) {
   const [prevStatus, setPrevStatus] = useState<AuthStatus>(status)
   const [lastWasSignedOut, setLastWasSignedOut] = useState(status === 'signed-out')
   const [leaving, setLeaving] = useState(false)
+  const [holding, setHolding] = useState(isFreshLaunch)
   if (prevStatus !== status) {
     setPrevStatus(status)
     if (status === 'ready') setLeaving(true)
@@ -40,15 +58,28 @@ export function AuthGate({ children }: { children: ReactNode }) {
     else if (status !== 'checking') setLastWasSignedOut(false)
   }
   useEffect(() => {
-    if (!leaving) return
+    if (!holding) return
+    const timer = window.setTimeout(() => setHolding(false), LAUNCH_HOLD_MS)
+    return () => window.clearTimeout(timer)
+  }, [holding])
+  useEffect(() => {
+    if (!leaving || holding) return
     const timer = window.setTimeout(() => setLeaving(false), LEAVE_MS)
     return () => window.clearTimeout(timer)
-  }, [leaving])
+  }, [leaving, holding])
 
-  const shown: AuthStatus = status === 'checking' && lastWasSignedOut ? 'signed-out' : status
+  // On a fresh launch the loading screen stays up for a minimum time. Someone who is
+  // signed out goes straight to the form; no one is made to wait to sign in.
+  const holdScreen =
+    holding && (status === 'loading' || status === 'checking' || status === 'ready')
+  const shown: AuthStatus = holdScreen
+    ? 'loading'
+    : status === 'checking' && lastWasSignedOut
+      ? 'signed-out'
+      : status
   return (
     <>
-      {(status !== 'ready' || leaving) && <AuthBackground />}
+      {(status !== 'ready' || leaving || holdScreen) && <AuthBackground />}
       {screen(shown, email, children)}
     </>
   )

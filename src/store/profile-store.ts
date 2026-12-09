@@ -17,6 +17,8 @@ interface ProfileState {
   setSkin: (skinType: SkinType, isSensitive: boolean, isAcneProne: boolean) => void
   setFaceShape: (value: FaceShape) => void
   addShadeNote: () => void
+  /** Starts an empty table with one row per layer name. Does nothing once rows exist. */
+  seedShadeNotes: (layers: string[]) => void
   updateShadeNote: (id: string, patch: Partial<Omit<ShadeNote, 'id'>>) => void
   removeShadeNote: (id: string) => void
   toggleTick: (store: TickStore, id: string) => void
@@ -45,9 +47,24 @@ export const useProfileStore = create<ProfileState>()((set) => ({
     set((s) => ({
       shadeNotes: [
         ...s.shadeNotes,
-        { id: newId(), brand: '', product: '', myShade: '', notes: '' },
+        { id: newId(), brand: '', product: '', myShade: '', notes: '', isMatched: false },
       ],
     })),
+  seedShadeNotes: (layers) =>
+    set((s) =>
+      s.shadeNotes.length > 0
+        ? s
+        : {
+            shadeNotes: layers.map((product) => ({
+              id: newId(),
+              brand: '',
+              product,
+              myShade: '',
+              notes: '',
+              isMatched: false,
+            })),
+          },
+    ),
   updateShadeNote: (id, patch) =>
     set((s) => ({ shadeNotes: s.shadeNotes.map((n) => (n.id === id ? { ...n, ...patch } : n)) })),
   removeShadeNote: (id) => set((s) => ({ shadeNotes: s.shadeNotes.filter((n) => n.id !== id) })),

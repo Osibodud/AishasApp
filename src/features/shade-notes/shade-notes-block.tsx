@@ -2,7 +2,7 @@
 import { useProfileStore } from '../../store/profile-store'
 import type { ShadeNote } from '../../types/profile'
 
-const FIELDS: { key: keyof Omit<ShadeNote, 'id'>; label: string }[] = [
+const FIELDS: { key: keyof Omit<ShadeNote, 'id' | 'isMatched'>; label: string }[] = [
   { key: 'brand', label: 'Brand' },
   { key: 'product', label: 'Product' },
   { key: 'myShade', label: 'My shade' },

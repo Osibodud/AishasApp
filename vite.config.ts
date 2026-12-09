@@ -11,7 +11,7 @@ export default defineConfig({
       registerType: 'prompt',
       // Shell only: precache build assets. No runtime caching of Supabase or protected content.
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,jpg,woff2}'],
         navigateFallback: 'index.html',
       },
       manifest: {
@@ -22,8 +22,8 @@ export default defineConfig({
         display: 'standalone',
         start_url: '/',
         scope: '/',
-        background_color: '#faf7f5',
-        theme_color: '#5b4b8a',
+        background_color: '#fbf8f5',
+        theme_color: '#ffffff',
         icons: [
           { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: '/icon-512.png', sizes: '512x512', type: 'image/png' },
@@ -32,5 +32,7 @@ export default defineConfig({
       },
     }),
   ],
+  // Dev: always serve on the LAN at a fixed port so the phone link never changes.
+  server: { host: true, port: 5173, strictPort: true },
   test: { environment: 'jsdom', include: ['__tests__/**/*.test.{ts,tsx}'] },
 })
