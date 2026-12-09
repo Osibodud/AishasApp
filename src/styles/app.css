@@ -2557,3 +2557,39 @@ body {
     animation: none;
   }
 }
+
+/* "A new version is available" bar (update-prompt.tsx). Clears the home indicator and Safari's bottom toolbar. */
+.update-bar {
+  position: fixed;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 3.5rem);
+  translate: -50% 0;
+  z-index: 1000;
+  box-sizing: border-box;
+  width: min(calc(100% - 2rem), 26rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.625rem 0.625rem 0.625rem 1.25rem;
+  border-radius: 999px;
+  background: rgb(43 35 33 / 0.92);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  color: #fff;
+  box-shadow: var(--shadow-float);
+  font-size: 0.9375rem;
+  text-align: center;
+}
+.update-bar button {
+  min-height: 44px;
+  min-width: 5.5rem;
+  padding: 0 1.25rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--brand-pink);
+  color: var(--brand-ink);
+  font: inherit;
+  font-weight: 600;
+}

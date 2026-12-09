@@ -1,5 +1,6 @@
-﻿import { useRegisterSW } from 'virtual:pwa-register/react'
+import { useRegisterSW } from 'virtual:pwa-register/react'
 
+/** "New version" bar, fixed above the bottom safe area and Safari's toolbar. Shows on every screen, sign-in included. */
 export function UpdatePrompt() {
   const {
     needRefresh: [needRefresh],
@@ -8,9 +9,9 @@ export function UpdatePrompt() {
 
   if (!needRefresh) return null
   return (
-    <div role="status">
-      A new version is available.{' '}
-      <button type="button" onClick={() => void updateServiceWorker()}>
+    <div className="update-bar" role="status">
+      <span>A new version is available.</span>
+      <button type="button" onClick={() => void updateServiceWorker(true)}>
         Refresh
       </button>
     </div>
