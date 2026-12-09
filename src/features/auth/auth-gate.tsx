@@ -1,7 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { useGuideStore } from '../../store/guide-store'
 import { useSessionStore, type AuthStatus } from '../../store/session-store'
-import { A2hsBanner } from './a2hs-banner'
 import { AuthBackground } from './auth-background'
 import { AuthBrand } from './auth-brand'
 import { sendCode, verifyCode } from './auth-api'
@@ -93,7 +92,6 @@ function screen(status: AuthStatus, email: string | null, children: ReactNode) {
     case 'signed-out':
       return (
         <main className="auth-screen">
-          <A2hsBanner />
           <AuthBrand />
           <LoginForm onSendCode={sendCode} onVerify={verifyCode} />
         </main>

@@ -26,3 +26,10 @@ describe('shouldShowA2hs', () => {
     )
   })
 })
+
+describe('shouldShowA2hs on Android', () => {
+  it('shows in an Android browser tab', () => {
+    const ua = 'Mozilla/5.0 (Linux; Android 14; Pixel 8) Chrome/130.0 Mobile Safari/537.36'
+    expect(shouldShowA2hs({ userAgent: ua, isStandalone: false, isDismissed: false })).toBe(true)
+  })
+})
