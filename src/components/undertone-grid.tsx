@@ -144,8 +144,8 @@ function Details({ it }: { it: UndertoneItem }) {
 
 const OPEN_MS = 560
 const OPEN_EASE = 'cubic-bezier(0.34, 1.56, 0.64, 1)'
-const CLOSE_MS = 320
-const CLOSE_EASE = 'cubic-bezier(0.4, 0, 0.6, 1)'
+const CLOSE_MS = 440
+const CLOSE_EASE = 'cubic-bezier(0.32, 0.72, 0, 1)'
 
 /** Freeze the page's scroller exactly where it is while a card is open. */
 function lockScroll(from: Element | null) {
@@ -198,6 +198,17 @@ export function UndertoneGrid({ items }: { items: UndertoneItem[] }) {
   useLayoutEffect(() => {
     const el = sheet.current
     if (!opened || closing || !el) return
+    // Show everything without scrolling: shrink the content just enough to fit the screen.
+    const inner = el.querySelector<HTMLElement>('.ut-sheet-inner')
+    if (inner) {
+      const avail = window.innerHeight * 0.94
+      let z = 1
+      inner.style.zoom = ''
+      for (let n = 0; n < 4 && el.offsetHeight > avail; n++) {
+        z *= (avail / el.offsetHeight) * 0.99
+        inner.style.zoom = String(z)
+      }
+    }
     const to = el.getBoundingClientRect()
     const still = reduce()
     el.animate(
@@ -217,21 +228,42 @@ export function UndertoneGrid({ items }: { items: UndertoneItem[] }) {
     const card = cards.current[opened.index]
     const from = card?.getBoundingClientRect() ?? opened.from
     const still = reduce()
+    const here = el.getBoundingClientRect()
+    const sx = from.width / here.width
+    const sy = from.height / here.height
     const anim = el.animate(
       still
         ? [{ opacity: 1 }, { opacity: 0 }]
         : [
-            { transform: 'translate(-50%, -50%)' },
-            { transform: fromTransform(from, el.getBoundingClientRect()) },
+            { transform: 'translate(-50%, -50%)', opacity: 1, borderRadius: '1.6rem' },
+            {
+              transform: fromTransform(from, here),
+              opacity: 1,
+              offset: 0.7,
+              borderRadius: `${22.4 / sx}px / ${22.4 / sy}px`,
+            },
+            {
+              transform: fromTransform(from, here),
+              opacity: 0,
+              borderRadius: `${22.4 / sx}px / ${22.4 / sy}px`,
+            },
           ],
-      { duration: still ? 140 : CLOSE_MS, easing: CLOSE_EASE, fill: 'forwards' },
+      { duration: still ? 140 : CLOSE_MS, easing: still ? 'linear' : CLOSE_EASE, fill: 'forwards' },
     )
-    el.querySelector('.ut-more')?.animate([{ opacity: 1 }, { opacity: 0 }], {
-      duration: 120,
+    // The real card fades in underneath as the pop-up lands on it, so nothing pops.
+    if (card && !still) {
+      window.setTimeout(() => {
+        card.classList.remove('is-away')
+        card.animate([{ opacity: 0 }, { opacity: 1 }], { duration: CLOSE_MS * 0.3, easing: 'ease-out' })
+      }, CLOSE_MS * 0.6)
+    }
+    el.querySelector('.ut-sheet-inner')?.animate([{ opacity: 1 }, { opacity: 0 }], {
+      duration: 160,
       fill: 'forwards',
     })
     scrim.current?.animate([{ opacity: 1 }, { opacity: 0 }], {
       duration: CLOSE_MS,
+      easing: 'ease-out',
       fill: 'forwards',
     })
     anim.onfinish = () => {

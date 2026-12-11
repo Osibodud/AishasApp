@@ -2251,6 +2251,34 @@ a.module-card:active {
   font-weight: 600;
 }
 
+.module-next,
+.module-prev {
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.module-next img,
+.module-prev img {
+  -webkit-user-drag: none;
+}
+.module-prev {
+  display: block;
+  text-align: center;
+  margin-top: 0.8rem;
+  padding: 0.8rem;
+  border-radius: 1.2rem;
+  color: #b95a67;
+  font-weight: 600;
+  text-decoration: none;
+  background: rgb(252 226 228 / 0.6);
+  border: 1px solid rgb(212 112 122 / 0.35);
+  transition: transform 0.2s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.module-prev:active {
+  transform: scale(0.96);
+}
+
 /* Next button "well done" halo: a soft pulse of warm light when it is tapped (routes/new-module.tsx). */
 .module-next {
   position: relative;

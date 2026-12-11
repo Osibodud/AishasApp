@@ -285,7 +285,6 @@
   left: 50%;
   top: 50%;
   width: min(92vw, 384px);
-  max-height: 84dvh;
   transform: translate(-50%, -50%);
   overflow: hidden;
   border-radius: 1.6rem;
@@ -299,13 +298,11 @@
   will-change: transform;
 }
 .ut-sheet-inner {
-  max-height: 84dvh;
-  overflow-y: auto;
   overscroll-behavior: contain;
   padding: 0.9rem 1rem 1.15rem;
 }
 .ut-sheet .ut-top {
-  height: 120px;
+  height: 104px;
 }
 .ut-sheet .ut-smears {
   width: 88%;

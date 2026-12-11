@@ -202,7 +202,7 @@ function FinishButton({
     window.setTimeout(go, 650)
   }
   return (
-    <Link to={to} replace className="module-next" onClick={onClick}>
+    <Link to={to} replace draggable={false} className="module-next" onClick={onClick}>
       <span className="module-next-halo" ref={halo} aria-hidden="true" />
       <span className="module-next-label">{children}</span>
     </Link>
@@ -324,6 +324,17 @@ export default function NewModule() {
         >
           Back to modules ›
         </FinishButton>
+      )}
+      {num >= 2 && (
+        <Link
+          to={`/new/${num - 1}`}
+          replace
+          draggable={false}
+          className="module-prev"
+          onClick={() => forgetScroll(key)}
+        >
+          ‹ Previous: {MODULES[num - 2]?.title}
+        </Link>
       )}
     </main>
   )
